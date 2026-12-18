@@ -2,432 +2,243 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DawaAmazon | سوق الدواء العالمي</title>
-<link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DawaAmazon - Supabase</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+const SUPABASE_URL = "https://ezlxmqzuojndnrmyzedr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_L5p2nu6n6mK0p7vMFuCWQ_nGbCokJM";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
 <style>
-*{box-sizing:border-box;margin:0} body{font-family:'Segoe UI',Tahoma,Arial;background:#f1f3f6;padding-bottom:90px;color:#111}
-.top{background:#0b0f14;color:#fff;padding:14px;position:sticky;top:0;z-index:50;box-shadow:0 4px 16px #0004}
-.top1{display:flex;align-items:center;gap:12px}
-.logo{font-size:28px;font-weight:900;display:flex;align-items:center;gap:8px}
-.logo .pill{background:linear-gradient(135deg,#ffb800,#ff6a00);color:#111;padding:4px 10px;border-radius:10px;font-size:20px}
-.logo .txt{background:linear-gradient(90deg,#fff,#ffb800);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.logo .dot{color:#00e676;font-size:14px}
-.searchBar{display:flex;background:#fff;border-radius:30px;overflow:hidden;margin:13px 0;box-shadow:0 2px 10px #0002}
-.searchBar input{flex:1;border:none;padding:14px 16px;font-size:16px;outline:none}
-.searchBar button{background:linear-gradient(135deg,#ffb800,#ff9900);border:none;padding:0 22px;font-size:20px;cursor:pointer}
-.locRow{display:flex;justify-content:space-between;align-items:center;font-size:13px}
-.locRow button{background:#232f3e;color:#fff;border:1px solid #444;padding:7px 13px;border-radius:20px;cursor:pointer}
-.hero{background:linear-gradient(135deg,#0f2a4a,#0d6efd 55%,#00c6ff);color:#fff;padding:26px;border-radius:20px;margin:14px 0;display:flex;justify-content:space-between;align-items:center;box-shadow:0 12px 30px #0d6efd33}
-.hero h2{font-size:24px;line-height:1.5} .hero p{opacity:.95;margin-top:6px} .hero .big{font-size:56px}
-.wrap{max-width:1150px;margin:auto;padding:0 12px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{background:#fff;border:1px solid #ddd;padding:10px 17px;border-radius:22px;cursor:pointer;font-weight:700}
-.chip.active{background:#0f1111;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:14px}
-.card{background:#fff;border-radius:20px;padding:14px;box-shadow:0 3px 14px #0001;transition:.2s;overflow:hidden}
-.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #0002}
-.card .img{height:130px;background:#f7f9fc;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:50px;overflow:hidden}
-.card .img img{width:100%;height:100%;object-fit:cover}
-.card h3{font-size:17px;margin:10px 0 4px}
-.seller{font-size:12.5px;color:#565959;display:flex;align-items:center;gap:6px} .seller b{color:#007185;cursor:pointer;text-decoration:underline}
-.seller img{width:28px;height:28px;object-fit:cover;border-radius:50%;border:1px solid #ddd;cursor:pointer}
-.price{font-size:20px;font-weight:900} .old{color:#888;text-decoration:line-through;font-size:13px}
-.tag{background:#cc0c39;color:#fff;font-size:11px;padding:4px 8px;border-radius:6px;font-weight:bold}
-.tag2{background:#007600;color:#fff;font-size:11px;padding:4px 8px;border-radius:6px}
-.tag3{background:#fff3cd;color:#664d03;font-size:11px;padding:4px 8px;border-radius:6px;font-weight:bold}
-.btn{background:#ffd814;border:none;width:100%;padding:12px;border-radius:25px;margin-top:9px;cursor:pointer;font-weight:bold;font-size:15px}
-.btn2{background:linear-gradient(135deg,#ffb800,#ff9900)}
-input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px;font-size:15px;outline:none}
-input:focus,select:focus{border-color:#0d6efd;box-shadow:0 0 0 3px #0d6efd22}
-.white{background:#fff;padding:20px;border-radius:18px;margin-top:14px;box-shadow:0 2px 12px #0001}
-.qtyRow{display:flex;gap:6px;align-items:center;margin-top:9px} .qtyRow input{width:75px !important;text-align:center;padding:8px !important}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0 9px;border-top:1px solid #ddd;z-index:99}
-.bottom div{text-align:center;cursor:pointer;font-size:13px;color:#555} .bottom div.active{color:#007185;font-weight:bold}
-.roleBtns{display:flex;gap:8px} .roleBtns button{flex:1;padding:14px;border:2px solid #e0e0e0;background:#fff;border-radius:14px;cursor:pointer;font-weight:bold} .roleBtns button.sel{border-color:#ff9900;background:#fff8e6}
-.orderBox{border:1px solid #eee;padding:13px;border-radius:12px;margin:9px 0;background:#f9fafb}
-.badge{background:#007600;color:#fff;padding:5px 11px;border-radius:20px;font-size:12px}
-.badgeP{background:#fff3cd;color:#664d03;padding:5px 11px;border-radius:20px;font-size:12px}
-.badgeR{background:#cc0c39;color:#fff;padding:5px 11px;border-radius:20px;font-size:12px}
-#gate{position:fixed;inset:0;background:linear-gradient(160deg,#0b0f14,#132a4a 60%,#0d6efd);z-index:300;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
-.gateBox{background:#fff;width:100%;max-width:470px;border-radius:26px;padding:28px;box-shadow:0 25px 60px #0006;text-align:center}
-.gateLogo{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:6px}
-.gateLogo .pillBig{width:78px;height:78px;border-radius:22px;background:linear-gradient(135deg,#ffb800,#ff6a00);display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 10px 25px #ff990055}
-.gateLogo .logoTxt{font-size:34px;font-weight:900}
-.gateLogo .logoTxt .orange{color:#ff6a00} .gateLogo .logoTxt .dark{color:#0f1111}
-.gateLogo .tagline{font-size:12px;color:#888;letter-spacing:2px;font-weight:700}
-.gateSub{text-align:center;color:#666;margin:10px 0 18px;line-height:1.6;font-size:14px}
-.tabs{display:flex;background:#f0f0f0;border-radius:25px;padding:4px;margin-bottom:16px}
-.tabs button{flex:1;border:none;background:transparent;padding:12px;border-radius:20px;cursor:pointer;font-weight:bold}
-.tabs button.active{background:#0f1111;color:#fff}
-.field label{font-size:13px;font-weight:bold;display:block;text-align:right;margin:10px 0 2px}
-.error{color:#cc0c39;font-size:13px;min-height:18px;text-align:center;margin-top:6px}
-.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#007600;color:#fff;padding:12px 22px;border-radius:30px;z-index:400;font-weight:bold}
-.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:200;padding:15px;overflow-y:auto}
-.modalBox{background:#fff;width:100%;max-width:440px;border-radius:20px;padding:24px}
-.modalBox.large{max-width:600px}
-.imgPreview{width:100%;height:120px;object-fit:cover;border-radius:12px;display:none;margin-top:8px}
-.contactRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px} .contactRow a{background:#eef6ff;color:#0d6efd;padding:8px 12px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:13px} .contactRow a.green{background:#e6f4ea;color:#007600}
-.backLink{font-size:13px;color:#0d6efd;cursor:pointer;text-align:center;margin-top:10px;font-weight:bold}
-.sellerHeader{display:flex;gap:14px;align-items:center} .sellerHeader img{width:90px;height:90px;object-fit:cover;border-radius:18px;border:2px solid #eee} .sellerHeader .ph{width:90px;height:90px;border-radius:18px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:40px}
-.avatarBig{width:90px;height:90px;object-fit:cover;border-radius:50%;border:3px solid #ffb800}
-.hidden{display:none !important}
+:root{--red:#d90429;--orange:#ff8c00;--orange-grad:linear-gradient(135deg,#ff9d00 0%,#ff6a00 100%);--dark:#0b0f19;--primary:#1a5cff;--success:#00a878;--bg:#f1f4f9;--border:#e5e9f2}
+*{box-sizing:border-box;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--dark);overflow-x:hidden}
+button{cursor:pointer}button:active:not(:disabled){transform:scale(.98)}button:disabled{cursor:not-allowed;opacity:.55}
+input,select{width:100%;padding:13px 15px;margin:6px 0;border:1.5px solid var(--border);border-radius:14px;outline:none;background:#f8fafc;font-size:14px}
+input:focus,select:focus{border-color:var(--primary);background:#fff}
+.btnOrange{background:var(--orange-grad);border:0;padding:14px;border-radius:14px;width:100%;font-weight:800;font-size:15px;color:#fff}
+.btnDark{background:var(--dark);color:#fff;border:0;padding:14px;border-radius:14px;width:100%;font-weight:800;font-size:15px}
+.amazonTop{background:#fff;padding:12px 16px;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border)}
+.brandBar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.brandLogo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:20px}.brandLogo span{color:var(--orange)}
+.deliverRow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#556;padding:4px 2px 8px}
+.searchWrap{position:relative}.amazonSearch{display:flex;align-items:center;background:#f8fafc;border:2px solid #dfe5ef;border-radius:30px;overflow:hidden;height:48px}
+.amazonSearch .sIcon{width:46px;text-align:center;font-size:18px}.amazonSearch input{border:0;margin:0;background:transparent;flex:1;padding:0 6px}
+.amazonSearch .camBtn{width:48px;height:100%;border:0;background:#eef3ff;color:var(--primary);font-size:20px}
+.suggestBox{position:absolute;top:54px;left:0;right:0;background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.16);display:none;z-index:99;max-height:340px;overflow-y:auto;border:1px solid var(--border)}
+.suggestItem{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #f1f4f9;cursor:pointer}.suggestItem img{width:50px;height:50px;object-fit:cover;border-radius:10px}
+.suggestItem .sName{font-weight:800;font-size:14px}.suggestItem .sEn{font-size:12px;color:var(--primary);direction:ltr;text-align:right;font-weight:700}.suggestItem .sMeta{font-size:11px;color:#778}.suggestItem .sPrice{font-weight:900;margin-right:auto;text-align:left}.suggestItem .sDisc{background:var(--red);color:#fff;font-size:10px;padding:2px 6px;border-radius:6px;font-weight:800}
+.heroSlider{position:relative;overflow:hidden;margin:12px 14px 4px;border-radius:20px}.heroSlide{display:none;padding:24px 20px;min-height:185px}.heroSlide.active{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.heroText{flex:1}.heroText h2{margin:0;font-size:24px;line-height:1.3;color:#fff;font-weight:900}.heroText .heroBtn{margin-top:12px;background:#fff;color:var(--dark);padding:9px 15px;border-radius:12px;display:inline-block;font-weight:800;font-size:13px}.heroText .heroSmall{font-size:12px;margin-top:8px;color:rgba(255,255,255,.92)}
+.heroIcon{width:96px;height:96px;flex-shrink:0;background:rgba(255,255,255,.2);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:48px}
+.heroDots{display:flex;gap:6px;justify-content:center;margin:8px 0}.heroDot{width:8px;height:8px;border-radius:99px;background:#cbd5e1;border:0;padding:0}.heroDot.active{width:22px;background:var(--dark)}
+.newHere{display:flex;gap:8px;overflow-x:auto;padding:10px 14px}.newHere button{flex-shrink:0;border:1.5px solid var(--border);background:#fff;padding:9px 15px;border-radius:24px;font-weight:800;font-size:13px}.newHere button.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.sectionTitle{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 8px;font-size:18px;font-weight:900}
+.dealGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 14px}
+.dealCard{background:#fff;border-radius:16px;padding:12px;cursor:pointer;position:relative;border:1px solid var(--border);display:flex;flex-direction:column}
+.dealCard img{width:100%;height:125px;object-fit:cover;border-radius:12px;background:#f8fafc}
+.dealBadge{display:inline-block;background:var(--red);color:#fff;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:800;margin-top:8px}.dealText{color:var(--red);font-weight:800;font-size:11px}.dealPrice{font-weight:900;font-size:17px}.dealOld{color:#94a3b8;text-decoration:line-through;font-size:12px;margin-right:4px}.dealSeller{font-size:11px;color:#64748b;cursor:pointer;text-decoration:underline;margin:3px 0}
+.favBtn{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.92);border:0;width:34px;height:34px;border-radius:50%;font-size:16px;z-index:2;display:flex;align-items:center;justify-content:center}
+.dealBtn{background:var(--dark);color:#fff;border:0;padding:9px;border-radius:12px;width:100%;font-weight:800;font-size:13px;margin-top:auto}.dealBtn2{background:var(--orange-grad);color:#fff;border:0;padding:9px;border-radius:12px;width:100%;font-weight:800;font-size:13px;margin-top:6px}
+.editBtn{background:#1a5cff;color:#fff;border:0;padding:9px;border-radius:12px;width:100%;font-weight:800;font-size:13px;margin-top:6px}.delBtn{background:#d90429;color:#fff;border:0;padding:9px;border-radius:12px;width:100%;font-weight:800;font-size:13px;margin-top:6px}
+.smallEdit{border:0;background:#1a5cff;color:#fff;padding:8px 12px;border-radius:10px;font-weight:800;font-size:12px}.smallDel{border:0;background:#d90429;color:#fff;padding:8px 12px;border-radius:10px;font-weight:800;font-size:12px}
+.trustedCard{background:#fff;border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer;border:1px solid var(--border)}.trustedCard img{width:58px;height:58px;border-radius:50%;object-fit:cover}
+.trackBar{display:flex;gap:4px;margin:12px 0}.trackStep{flex:1;text-align:center;font-size:11px;color:#94a3b8}.trackDot{width:28px;height:28px;border-radius:50%;background:#e2e8f0;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}.trackStep.done .trackDot{background:var(--success);color:#fff}.trackStep.done{color:var(--success);font-weight:800}.starBtn{border:1px solid var(--border);background:#f8fafc;padding:6px 10px;border-radius:10px;font-size:16px}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);display:flex;justify-content:space-around;padding:8px 0 12px;border-top:1px solid var(--border);z-index:60}
+.bottomNav div{text-align:center;font-size:12px;color:#64748b;cursor:pointer;font-weight:700}.bottomNav div.active{color:var(--primary);font-weight:900}.bottomNav .ico{font-size:20px;display:block;margin-bottom:2px}.bottomNav .cartBadge{background:var(--red);color:#fff;border-radius:99px;padding:1px 6px;font-size:10px}.notifBadge{background:var(--red);color:#fff;border-radius:99px;padding:1px 6px;font-size:10px;position:absolute;top:-4px;left:-4px}
+.sectionCard{background:#fff;border-radius:18px;padding:18px;margin:14px;border:1px solid var(--border)}
+.page{position:fixed;inset:0;background:var(--bg);z-index:70;display:none;overflow-y:auto;padding-bottom:120px}
+.pageHead{background:var(--dark);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:10}.backBtn{background:rgba(255,255,255,.14);color:#fff;border:0;padding:8px 14px;border-radius:12px;font-weight:800}
+.empty{background:#fff;border-radius:18px;padding:28px;text-align:center;color:#64748b;border:1px solid var(--border)}
+.toastWrap{position:fixed;bottom:120px;left:50%;transform:translateX(-50%) translateY(20px);z-index:9999;background:var(--dark);color:#fff;padding:12px 18px;border-radius:16px;display:none;align-items:center;gap:10px;max-width:92%}.toastWrap.show{display:flex;transform:translateX(-50%) translateY(0)}.toastWrap.success{background:var(--success)}.toastWrap.error{background:var(--red)}.toastWrap.info{background:var(--primary)}.toastLogo{width:32px;height:32px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}.toastMsg{font-size:13px;font-weight:800}
+.camWrap,.productModal,.notifModal{position:fixed;inset:0;background:rgba(11,15,25,.7);display:none;align-items:flex-end;justify-content:center;z-index:210}
+.camBox,.productBox,.notifBox{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:22px;max-height:88vh;overflow-y:auto}
+.camBox img,.productBox img{width:100%;height:210px;object-fit:cover;border-radius:14px;background:#f8fafc;margin-top:10px}
+.qtyBtn{width:40px;height:40px;border:0;border-radius:12px;font-size:20px;font-weight:900}.qtyInput{width:70px !important;text-align:center;padding:10px !important;margin:0 !important;font-weight:900;font-size:16px}
+.qrWrap{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:220}.qrTop{color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}.qrTop button{border:0;background:#fff;padding:8px 14px;border-radius:12px;font-weight:800}#qrReader{width:100%;max-width:480px;margin:auto;background:#111}.qrHint{color:#fff;text-align:center;padding:16px}
+.loginWrap{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;background:radial-gradient(circle at 15% 20%,#1a5cff 0%,transparent 45%),radial-gradient(circle at 85% 80%,#ff8c00 0%,transparent 45%),linear-gradient(145deg,#060913 0%,#0d162d 50%,#090d1a 100%)}
+.loginBox{background:rgba(255,255,255,.98);width:450px;max-width:100%;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);max-height:94vh;overflow-y:auto}
+.loginTop{background:linear-gradient(135deg,#0b0f19 0%,#15223d 100%);padding:26px 24px 20px;text-align:center;color:#fff}.loginLogo{width:66px;height:66px;background:linear-gradient(135deg,#ffd166,#ff8c00);border-radius:20px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:32px}.loginTitle{font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;margin:12px 0 2px}.loginTitle span{color:#ff9d00}.loginSub{color:#94a3b8;letter-spacing:2.5px;font-size:10px;font-weight:700}.trustBadges{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}.trustBadges span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#e2e8f0;font-size:11px;padding:4px 10px;border-radius:99px}
+.loginBody{padding:20px 24px 24px}.tabRow{display:flex;background:#eef2f7;padding:5px;border-radius:14px;margin-bottom:16px}.tabBtn{flex:1;border:0;background:transparent;padding:10px;border-radius:10px;font-weight:800;font-size:14px;color:#64748b}.tabBtn.active{background:#fff;color:var(--dark)}
+.field{margin-bottom:8px}.field label{font-size:13px;font-weight:800;display:block;margin-bottom:2px}.passWrap{position:relative}.passToggle{position:absolute;left:12px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:16px;padding:4px}
+.phoneRow{display:flex;gap:8px}.phoneRow select{width:150px;flex-shrink:0;font-weight:800}.roleRow{display:flex;gap:8px;margin:6px 0 10px}.roleBtn{flex:1;background:#f8fafc;border:2px solid var(--border);border-radius:14px;padding:10px 6px;font-weight:800;font-size:13px}.roleBtn.active{border-color:var(--orange);background:#fff8eb;color:var(--dark)}.namePreview{background:#fff8eb;border:1px dashed var(--orange);border-radius:12px;padding:8px;text-align:center;font-weight:900;font-size:13px;color:#b45309;margin-top:6px}.error{color:var(--red);font-size:13px;font-weight:800;min-height:20px;text-align:center;margin:6px 0}
+.locWrap{position:fixed;inset:0;background:rgba(11,15,25,.75);display:none;align-items:flex-end;justify-content:center;z-index:1050}.locBox{background:#fff;width:100%;max-width:460px;border-radius:24px 24px 0 0;padding:24px}
+.expiryMarquee{position:fixed;bottom:68px;left:0;right:0;z-index:59;background:#0b0f19;color:#fff;height:38px;overflow:hidden;display:flex;align-items:center;border-top:2px solid #ff8c00}
+.expiryMarquee .marLabel{background:var(--red);color:#fff;font-weight:900;font-size:12px;padding:0 12px;height:100%;display:flex;align-items:center;flex-shrink:0;z-index:2}
+.marqueeTrack{display:flex;gap:32px;white-space:nowrap;animation:marScroll 28s linear infinite;padding-left:20px}
+.marqueeTrack span{font-size:12px;font-weight:700;cursor:pointer}.marqueeTrack b{color:#ffd166}
+@keyframes marScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.notifUnread{background:#fff8eb !important;border-right:4px solid #ff8c00 !important}
+.notifRead{background:#f1f5f9 !important;opacity:.75}
+.notifNewBadge{background:#d90429;color:#fff;font-size:10px;padding:2px 7px;border-radius:99px;font-weight:900}
+.notifReadBadge{background:#94a3b8;color:#fff;font-size:10px;padding:2px 7px;border-radius:99px;font-weight:800}
+.payCard{border-radius:14px;padding:14px;text-align:center;flex:1}
+@media(min-width:600px){.dealGrid{grid-template-columns:repeat(4,1fr)}.locWrap,.camWrap,.productModal,.notifModal{align-items:center}.locBox,.camBox,.productBox,.notifBox{border-radius:24px}}
 </style>
 </head>
 <body>
-<div id="toast" class="toast hidden"></div>
-
-<div id="gate">
-<div class="gateBox">
-<div class="gateLogo">
-<div class="pillBig">💊</div>
-<div class="logoTxt"><span class="dark">Dawa</span><span class="orange">Amazon</span></div>
-<div class="tagline">GLOBAL PHARMA MARKETPLACE</div>
+<div class="toastWrap" id="toast"><div class="toastLogo">💊</div><div class="toastMsg" id="toastMsg"></div></div>
+<div class="notifModal" id="notifModal"><div class="notifBox"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🔔 اشعاراتي</h3><button type="button" onclick="closeNotif()" style="border:0;background:#f1f5f9;width:36px;height:36px;border-radius:12px;font-weight:900">✕</button></div><div style="display:flex;gap:6px;margin-top:10px"><button type="button" onclick="filterNotif('all',this)" class="notifFilterBtn" style="border:0;background:var(--dark);color:#fff;padding:6px 12px;border-radius:99px;font-weight:800;font-size:12px">الكل</button><button type="button" onclick="filterNotif('unread',this)" class="notifFilterBtn" style="border:0;background:#fff1f2;color:#d90429;padding:6px 12px;border-radius:99px;font-weight:800;font-size:12px">🔴 غير مقروء</button><button type="button" onclick="filterNotif('read',this)" class="notifFilterBtn" style="border:0;background:#f1f5f9;color:#64748b;padding:6px 12px;border-radius:99px;font-weight:800;font-size:12px">✓ مقروء</button></div><div id="notifList" style="margin-top:12px"></div><button type="button" class="btnDark" onclick="markAllRead()" style="margin-top:10px">تحديد الكل كمقروء ✓</button></div></div>
+<div class="qrWrap" id="qrModal"><div class="qrTop"><b>📷 امسح QR للتسليم</b><button type="button" onclick="stopQR()">✕ إغلاق</button></div><div id="qrReader"></div><div class="qrHint">وجه الكاميرا للـ QR<br><span id="qrStatus" style="color:#ff9900;font-weight:900">جارى تشغيل الكاميرا...</span></div><div style="padding:16px"><button type="button" class="btnOrange" onclick="stopQR();$('manualCode').focus()">اكتب الكود يدوي بدل الكاميرا</button></div></div>
+<div class="camWrap" id="camModal"><div class="camBox"><h3 style="margin:0">📷 البحث الذكي بالكاميرا</h3><p style="color:#64748b;font-size:13px">صور علبة الدواء وهنقرأ اسمها</p><img id="camPreview" src="" style="display:none"><div id="camResult" style="font-weight:800;margin:12px 0;color:var(--primary)"></div><div style="display:flex;gap:8px"><button type="button" class="btnDark" onclick="closeCam()">إغلاق</button><button type="button" class="btnOrange" id="camSearchBtn" style="display:none" onclick="camSearch()">ابحث عن الدواء 🔍</button></div></div></div>
+<input type="file" id="camFile" accept="image/*" capture="environment" style="display:none">
+<div class="productModal" id="productModal"><div class="productBox"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="prodName" style="margin:0;font-size:18px">—</h3><button type="button" onclick="closeProduct()" style="border:0;background:#f1f5f9;width:36px;height:36px;border-radius:12px;font-weight:900">✕</button></div><img id="prodImg" src=""><div id="prodInfo" style="margin:12px 0;font-size:14px;line-height:1.7"></div><div style="display:flex;gap:8px;align-items:center;margin:12px 0;background:#f8fafc;padding:12px;border-radius:14px;border:1px solid var(--border);flex-wrap:wrap"><b>الكمية:</b><button type="button" class="qtyBtn" onclick="qtyMinus()" style="background:#e2e8f0">-</button><input id="qtyInput" class="qtyInput" type="number" min="1" value="1" oninput="qtySet(this.value)"><button type="button" class="qtyBtn" onclick="qtyPlus()" style="background:var(--dark);color:#fff">+</button><span style="color:#64748b;font-size:12px">اكتب الرقم على طول - مثال 50</span></div><div id="prodTotal" style="font-weight:900;font-size:16px;margin-bottom:12px;color:var(--primary)">الإجمالي: —</div><button type="button" class="btnDark" id="prodAdd" onclick="prodAdd()">🛒 أضف للسلة</button><button type="button" class="btnOrange" id="prodBuy" style="margin-top:8px" onclick="prodBuy()">⚡ اشتري الآن</button></div></div>
+<div class="page" id="companyPage"><div class="pageHead"><button type="button" class="backBtn" onclick="closePage('companyPage')">← رجوع</button><b id="companyTitle">🏢 الشركة</b></div><div style="padding:6px"><div class="sectionCard" id="companyInfo"></div><div style="font-weight:900;padding:4px 16px 8px;font-size:16px">أدوية الشركة / المخزن</div><div id="companyMeds" class="dealGrid"></div></div></div>
+<div id="mainApp" style="display:none;padding-bottom:120px">
+<div class="amazonTop"><div class="brandBar"><div class="brandLogo">💊 Dawa<span>Amazon</span></div><div style="display:flex;gap:8px;align-items:center"><button type="button" onclick="openNotif()" style="position:relative;border:0;background:#fff1f2;width:38px;height:38px;border-radius:50%;font-size:18px">🔔<span class="notifBadge" id="notifCount" style="display:none">0</span></button><span id="userNameTop" style="font-weight:800;font-size:12px;background:#eef2ff;color:var(--primary);padding:4px 10px;border-radius:99px">—</span></div></div><div class="deliverRow"><span>📍 التوصيل إلى: <b id="deliverTo">دمنهور - البحيرة</b></span><button type="button" onclick="showFavs()" style="border:0;background:#fff1f2;color:var(--red);padding:4px 10px;border-radius:99px;font-weight:800;font-size:12px">❤️ مفضلتي (<span id="favCountTop">0</span>)</button></div><div class="searchWrap"><div class="amazonSearch"><div class="sIcon">🔍</div><input id="search" placeholder="ابحث باسم الدواء عربي أو English..." autocomplete="off"><button type="button" class="camBtn" onclick="openCam()">📷</button></div><div class="suggestBox" id="suggestBox"></div></div></div>
+<div class="heroSlider"><div class="heroSlide active" style="background:linear-gradient(135deg,#ff9d00,#ff5e00)"><div class="heroText"><h2>عروض حصرية<br>كود: FIRST150</h2><div class="heroBtn">خصم 15% على أول طلبية</div><div class="heroSmall">أفضل أسعار الجملة والتجزئة</div></div><div class="heroIcon">%</div></div><div class="heroSlide" style="background:linear-gradient(135deg,#059669,#00a878)"><div class="heroText"><h2>أقوى خصومات<br>الشركات والمخازن</h2><div class="heroBtn">خصم يصل إلى 60% على الأدوية</div></div><div class="heroIcon">💊</div></div><div class="heroSlide" style="background:linear-gradient(135deg,#1a5cff,#6d28d9);cursor:pointer" onclick="openBigDeal()"><div class="heroText"><h2 id="heroBigTitle">قارن بين كل<br>الشركات والمخازن</h2><div class="heroBtn" id="heroBigBtn">واشتري من الأرخص</div><div class="heroSmall" id="heroBigSub"></div></div><div class="heroIcon">🌍</div></div></div>
+<div class="heroDots"><button type="button" class="heroDot active" onclick="showSlide(0)"></button><button type="button" class="heroDot" onclick="showSlide(1)"></button><button type="button" class="heroDot" onclick="showSlide(2)"></button></div>
+<div style="padding:10px 14px 0;font-weight:900;font-size:15px">تصفح حسب التصنيف 👇</div>
+<div class="newHere" id="newHereBar"><button type="button" class="active" onclick="setType('', this)">✨ الكل</button><button type="button" onclick="setType('فيتامين', this)">🍊 فيتامين</button><button type="button" onclick="setType('مسكن', this)">💊 مسكن</button><button type="button" onclick="setType('مضاد حيوي', this)">🦠 مضاد حيوي</button><button type="button" onclick="setType('اطفال', this)">👶 أطفال</button><button type="button" onclick="setType('سكر', this)">🩸 سكر</button><button type="button" onclick="setType('ضغط', this)">❤️ ضغط</button><button type="button" onclick="setType('معدة', this)">🤢 معدة</button><button type="button" onclick="setType('كحة', this)">🤧 كحة</button></div>
+<div id="bigDiscountSection" style="display:none;padding:8px 14px"><div style="background:linear-gradient(135deg,#d90429,#ff6a00);border-radius:18px;padding:16px;color:#fff"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">🔥 خصومات نارية دلوقتي</b><span style="background:#fff;color:var(--red);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:900" id="bigDiscountBadge">30% OFF</span></div><div id="bigDiscountList" style="display:flex;gap:10px;overflow-x:auto;margin-top:12px;padding-bottom:4px"></div></div></div>
+<div style="display:flex;gap:8px;padding:6px 14px"><button type="button" class="fBtn active" onclick="showAllMeds(this)" style="border:1.5px solid var(--border);background:#fff;padding:8px 16px;border-radius:99px;font-weight:800;font-size:13px">✨ عرض الكل</button><button type="button" class="fBtn" onclick="setFilter('company',this)" style="border:1.5px solid var(--border);background:#fff;padding:8px 16px;border-radius:99px;font-weight:800;font-size:13px">🏢 شركات</button><button type="button" class="fBtn" onclick="setFilter('store',this)" style="border:1.5px solid var(--border);background:#fff;padding:8px 16px;border-radius:99px;font-weight:800;font-size:13px">🏬 مخازن</button></div>
+<div class="sectionTitle">🏆 أكثر شركات موثوقة <span>›</span></div><div id="trustedBox" style="padding:0 14px;display:flex;flex-direction:column;gap:8px"></div>
+<div class="sectionTitle">عروض مقترحة لك (<span id="medCount" style="font-size:15px;color:var(--primary)">0</span>) <span>›</span></div><div id="medsGrid" class="dealGrid"></div>
+<div class="sectionCard"><h3 style="margin-top:0">📷 تأكيد الاستلام بالـ QR</h3><button type="button" class="btnOrange" onclick="startQR()">📷 افتح الكاميرا لمسح الـ QR</button><div style="display:flex;gap:8px;margin-top:10px"><input id="manualCode" placeholder="DAWA-XXXX" style="flex:1;margin:0;text-transform:uppercase"><button type="button" class="btnDark" onclick="doDeliver()" style="width:130px;flex-shrink:0">تأكيد الاستلام</button></div><div id="qrResult" style="font-weight:800;margin-top:10px;min-height:20px;font-size:13px"></div></div>
+<div class="expiryMarquee" id="expiryMarquee" style="display:none"><div class="marLabel">⚠️ قرب ينتهي ⏳</div><div class="marqueeTrack" id="marqueeTrack"></div></div>
+<div class="bottomNav"><div class="active" onclick="navGo('home',this)"><span class="ico">🏠</span>الرئيسية</div><div onclick="navGo('you',this)"><span class="ico">👤</span>حسابي</div><div onclick="navGo('cart',this)"><span class="ico">🛒 <span class="cartBadge" id="cartCount">0</span></span>السلة</div><div id="menuBtn" onclick="openMenuPage(this)"><span class="ico">☰</span>القائمة</div></div>
 </div>
-<p class="gateSub">سوق الدواء العالمي<br>شركات • مخازن • صيدليات في مكان واحد</p>
-<div class="roleBtns">
-<button id="r1" type="button" onclick="setRole('صيدلي')">💊 صيدلي</button>
-<button id="r2" type="button" onclick="setRole('شركة')">🏢 شركة</button>
-<button id="r3" type="button" onclick="setRole('مخزن')">🏬 مخزن</button>
-</div>
-<div id="stepChoose">
-<div class="tabs" style="margin-top:16px">
-<button type="button" onclick="showLoginForm()">دخول</button>
-<button type="button" onclick="showRegisterForm()">إنشاء حساب</button>
-</div>
-<p style="font-size:13px;color:#888">اختار دخول لو عندك حساب، أو إنشاء حساب لو أول مرة</p>
-</div>
-<div id="stepLogin" class="hidden">
-<div class="field"><label>اسم الحساب</label><input id="uName" placeholder="اسم الحساب" onkeydown="if(event.key==='Enter') doLogin()"></div>
-<div class="field"><label>كلمة المرور</label><input id="uPass" type="password" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter') doLogin()"></div>
-<div id="msgLogin" class="error"></div>
-<button class="btn btn2" type="button" onclick="doLogin()">دخول</button>
-<div class="backLink" onclick="backToChoose()">← رجوع</div>
-<p style="font-size:12px;color:#999;margin-top:8px">لسه معندكش حساب؟ <span style="color:#0d6efd;font-weight:bold;cursor:pointer" onclick="showRegisterForm()">اعمل حساب جديد</span></p>
-</div>
-<div id="stepRegister" class="hidden">
-<div class="field"><label>اسم الحساب</label><input id="rName" placeholder="اسم الحساب" onkeydown="if(event.key==='Enter') doRegister()"></div>
-<div class="field"><label>البريد الإلكتروني (Gmail)</label><input id="rEmail" type="email" placeholder="البريد الإلكتروني" onkeydown="if(event.key==='Enter') doRegister()"></div>
-<div class="field"><label>رقم الموبايل</label><input id="rPhone" type="tel" placeholder="رقم الموبايل" onkeydown="if(event.key==='Enter') doRegister()"></div>
-<div class="field"><label>كلمة المرور</label><input id="rPass" type="password" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter') doRegister()"></div>
-<div class="field"><label>تأكيد كلمة المرور</label><input id="rPass2" type="password" placeholder="تأكيد كلمة المرور" onkeydown="if(event.key==='Enter') doRegister()"></div>
-<div class="field"><label>📸 صورة الشركة / الصيدلية / المخزن</label><input id="rImg" type="file" accept="image/*" onchange="previewProfileImg(this)"><img id="profilePreview" class="imgPreview"></div>
-<div id="msgReg" class="error"></div>
-<button class="btn btn2" type="button" onclick="doRegister()">إنشاء حساب جديد</button>
-<div class="backLink" onclick="backToChoose()">← رجوع</div>
-<p style="font-size:12px;color:#999;margin-top:8px">عندك حساب؟ <span style="color:#0d6efd;font-weight:bold;cursor:pointer" onclick="showLoginForm()">ادخل من هنا</span></p>
-</div>
-<p style="font-size:12px;color:#999;text-align:center;margin-top:12px">لو الاسم متكرر، الابب هيضيف موقعك جنب اسمك تلقائياً - دوس Enter للدخول السريع</p>
-</div>
-</div>
-
-<div id="locModal" class="modal hidden">
-<div class="modalBox">
-<h2>📍 اختر موقعك</h2><p style="color:#666;margin:8px 0">عشان الطلب يوصلك صح - أول مرة بس</p>
-<select id="gov" onkeydown="if(event.key==='Enter') saveLoc()">
-<option value="">اختر المحافظة</option>
-<option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>البحيرة</option><option>الدقهلية</option><option>الشرقية</option><option>الغربية</option><option>المنوفية</option><option>القليوبية</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>مطروح</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>الوادي الجديد</option>
-</select>
-<input id="city" placeholder="المدينة / المركز" onkeydown="if(event.key==='Enter') saveLoc()">
-<input id="address" placeholder="العنوان بالتفصيل" onkeydown="if(event.key==='Enter') saveLoc()">
-<button class="btn btn2" type="button" onclick="saveLoc()">حفظ الموقع والدخول للموقع</button>
-</div>
-</div>
-
-<div id="sellerModal" class="modal hidden">
-<div class="modalBox large">
-<div style="text-align:left"><button onclick="closeSeller()" style="border:none;background:#eee;padding:6px 12px;border-radius:20px;cursor:pointer">✕ إغلاق</button></div>
-<div id="sellerContent"></div>
-</div>
-</div>
-
-<div class="top">
-<div class="top1"><div class="logo"><span class="pill">💊</span><span class="txt">DawaAmazon</span><span class="dot">●</span></div><div style="flex:1"></div><div id="userLabel">👤 زائر</div></div>
-<div class="searchBar"><input id="search" placeholder="ابحث عن دواء" oninput="renderHome()" onkeydown="if(event.key==='Enter') renderHome()"><button type="button" onclick="renderHome()">🔍</button></div>
-<div class="locRow"><div>📍 التوصيل لـ: <b id="locText">اختر موقعك</b></div><button type="button" onclick="openLoc()">تغيير الموقع</button></div>
-</div>
-
-<div class="wrap">
-<div id="pageHome">
-<div class="hero"><div><h2>قارن بين كل الشركات والمخازن<br>واشتري من الأرخص</h2><p>سعر حقيقي • بونص حقيقي • خصم حقيقي • توصيل سريع</p></div><div class="big">🌍💊</div></div>
-<div class="chips">
-<button class="chip active" id="chipAll" onclick="filterType('all')">الكل</button>
-<button class="chip" id="chipCompany" onclick="filterType('شركة')">🏢 شركات</button>
-<button class="chip" id="chipStore" onclick="filterType('مخزن')">🏬 مخازن</button>
-<button class="chip" id="chipCheap" onclick="filterType('cheapest')">⭐ الأرخص فقط</button>
-</div>
-<h3 style="margin:16px 0 0" id="homeTitle">كل الأدوية</h3>
-<div class="grid" id="grid"></div>
-</div>
-<div id="pageYou" class="hidden">
-<div class="white">
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-<div style="display:flex;gap:12px;align-items:center"><span id="myAvatar"></span><div>👋 أهلاً <b id="curUser"></b> - <span id="curRole"></span><br><small id="curContact" style="color:#666"></small><br><label style="font-size:12px;color:#0d6efd;cursor:pointer;font-weight:bold">📸 تغيير صورة المكان <input type="file" accept="image/*" style="display:none" onchange="changeMyImg(this)"></label></div></div>
-<button class="btn" style="width:auto;padding:7px 14px;background:#eee" onclick="logout()">خروج</button></div>
-<div id="sellerAdd" class="hidden">
-<h3 style="margin-top:16px">إضافة دواء جديد + صورة</h3>
-<input id="mName" placeholder="اسم الدواء" onkeydown="if(event.key==='Enter') addMed()">
-<input id="mPrice" type="number" placeholder="سعر العلبة" onkeydown="if(event.key==='Enter') addMed()">
-<input id="mBonus" type="number" placeholder="البونص" onkeydown="if(event.key==='Enter') addMed()">
-<input id="mDiscount" type="number" placeholder="نسبة الخصم" onkeydown="if(event.key==='Enter') addMed()">
-<input id="mQty" type="number" placeholder="الكمية المتاحة" onkeydown="if(event.key==='Enter') addMed()">
-<label style="font-size:13px;font-weight:bold">📸 صورة الدواء</label>
-<input id="mImg" type="file" accept="image/*" onchange="previewImg(this)">
-<img id="imgPreview" class="imgPreview">
-<button class="btn btn2" onclick="addMed()">إضافة الدواء</button>
-<h3 style="margin-top:16px">أدويتي وكمياتها</h3><div id="myMeds"></div>
-<h3 style="margin-top:16px">الطلبات الواردة</h3><div id="myOrdersSeller"></div>
-</div>
-<div id="pharmaDash" class="hidden"><h3 style="margin-top:16px">طلباتي</h3><div id="myOrdersPharma"></div></div>
-</div>
-</div>
-<div id="pageCart" class="hidden">
-<div class="white"><h2>🛒 سلة التسوق</h2><div id="cartBox"></div>
-<h3 style="margin-top:14px">بيانات التواصل للطلب</h3>
-<input id="orderEmail" placeholder="إيميل الصيدلية" onkeydown="if(event.key==='Enter') sendOrder()">
-<input id="orderPhone" placeholder="رقم موبايل الصيدلية للدليفري" onkeydown="if(event.key==='Enter') sendOrder()">
-<p style="margin-top:12px"><b>الإجمالي: <span id="total">0</span> ج.م</b></p><button class="btn btn2" onclick="sendOrder()">إرسال الطلب</button></div>
-</div>
-<div id="pageMenu" class="hidden">
-<div class="white"><h2>☰ القائمة</h2><button class="btn" onclick="go('home')">🏠 الرئيسية</button><button class="btn" style="margin-top:8px" onclick="go('you')">👤 حسابي</button><button class="btn" style="margin-top:8px" onclick="clearAll()">مسح كل البيانات</button></div>
-</div>
-</div>
-
-<div class="bottom">
-<div id="navHome" class="active" onclick="go('home')">🏠<br>Home</div>
-<div id="navYou" onclick="go('you')">👤<br>You</div>
-<div id="navCart" onclick="go('cart')">🛒<br>Cart (<span id="cartCount">0</span>)</div>
-<div id="navMenu" onclick="go('menu')">☰<br>Menu</div>
-</div>
-
+<div class="page" id="youPage"><div class="pageHead"><button type="button" class="backBtn" onclick="closePage('youPage')">← رجوع</button><b>👤 حسابي</b></div><div style="padding:4px"><div class="sectionCard"><h3 style="margin-top:0">👤 بيانات الحساب</h3><div id="profileBox" style="line-height:1.8;font-size:14px"></div></div><div class="sectionCard"><h3 style="margin-top:0">🔔 اشعاراتي</h3><div id="profileNotifBox"></div><button type="button" class="btnDark" onclick="openNotif()" style="margin-top:8px">فتح كل الاشعارات 🔔</button></div><div class="sectionCard" id="myMedsProfileCard" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">💊 أدويتي على السيستم</h3><span style="background:#eef2ff;color:var(--primary);padding:4px 12px;border-radius:99px;font-weight:900;font-size:13px"><span id="myMedsCount">0</span> صنف</span></div><button type="button" class="btnDark" onclick="openAddMedFromProfile()" style="margin-bottom:10px">➕ أضف دوا جديد</button><div id="myMedsProfileBox"></div></div><div class="sectionCard"><h3 style="margin-top:0">❤️ مفضلتي</h3><div id="favBox"></div></div><div class="sectionCard"><h3 style="margin-top:0">💳 طرق الدفع</h3><label style="display:flex;gap:8px;margin:8px 0"><input type="checkbox" checked style="width:auto"> فودافون كاش</label><label style="display:flex;gap:8px;margin:8px 0"><input type="checkbox" checked style="width:auto"> انستا باي</label><label style="display:flex;gap:8px;margin:8px 0"><input type="checkbox" style="width:auto"> الدفع عند الاستلام</label><button type="button" class="btnOrange" onclick="showToast('تم حفظ إعدادات الدفع ✅','success')">حفظ طرق الدفع</button></div><div class="sectionCard"><h3 style="margin-top:0">📍 عنوان التوصيل</h3><div id="myLocBox"></div><button type="button" class="btnDark" onclick="initGovs();$('locationModal').style.display='flex'">تغيير الموقع</button></div><div style="padding:0 14px"><button type="button" class="btnDark" style="background:var(--red)" onclick="doLogout()">🚪 تسجيل خروج</button></div></div></div>
+<div class="page" id="cartPage"><div class="pageHead"><button type="button" class="backBtn" onclick="closePage('cartPage')">← رجوع</button><b>🛒 سلة المشتريات</b></div><div style="padding:4px"><div id="cartPageBox"></div><div style="padding:14px"><button type="button" class="btnOrange" id="checkoutBtn" onclick="checkout()">إتمام الطلب ✅</button></div></div></div>
+<div class="page" id="menuPage"><div class="pageHead"><button type="button" class="backBtn" onclick="closePage('menuPage')">← رجوع</button><b>☰ الطلبات والإدارة</b></div><div style="padding:4px"><div class="sectionCard" id="addMedSection" style="display:none"><h3 style="margin-top:0" id="addMedTitle">➕ إضافة دواء جديد للسوق</h3><div id="editBanner" style="display:none;background:#fff8eb;border:1px dashed #ff8c00;padding:10px;border-radius:12px;margin-bottom:10px;font-weight:800;color:#b45309">✏️ بتعدل دوا: <span id="editBannerName"></span> - <button type="button" onclick="cancelEdit()" style="border:0;background:#fff;padding:4px 10px;border-radius:99px;font-weight:800">إلغاء التعديل</button></div><label style="font-size:13px;font-weight:800">اسم الدواء بالعربي</label><input id="medNameAr" placeholder="مثال: بنادول إكسترا 24 قرص"><label style="font-size:13px;font-weight:800">اسم الدواء بالإنجليزي</label><input id="medNameEn" placeholder="Panadol Extra 24 Tabs" dir="ltr" style="text-align:left"><label style="font-size:13px;font-weight:800">التصنيف</label><select id="medType"><option value="مضاد حيوي">🦠 مضاد حيوي</option><option value="مسكن">💊 مسكن</option><option value="فيتامين">🍊 فيتامين</option><option value="اطفال">👶 أطفال</option><option value="سكر">🩸 سكر</option><option value="ضغط">❤️ ضغط</option><option value="معدة">🤢 معدة</option><option value="كحة">🤧 كحة</option><option value="جلدية">🧴 جلدية</option></select><div style="display:flex;gap:8px"><input id="medPrice" type="number" placeholder="السعر (جنيه)"><input id="medStock" type="number" placeholder="الكمية"><input id="medDiscount" type="number" placeholder="الخصم %"></div><label style="font-size:13px;font-weight:800">📅 تاريخ انتهاء الصلاحية - Expire * إجباري</label><input id="medExpire" type="date"><div style="font-size:11px;color:#64748b">لازم تضيف الاكسبير عشان المصداقية - لو منتهي مش هيتنشر</div><label style="font-size:13px;font-weight:800">صورة العلبة (اختياري)</label><input type="file" id="medImgFile" accept="image/*"><button type="button" class="btnOrange" id="addMedBtn" onclick="addMed()">نشر الدواء في السوق ✅</button><div style="padding:10px 0 0;font-weight:900">أدويتي 👇</div><div id="myMedsBox" style="margin-top:8px"></div></div><div class="sectionCard"><h3 style="margin-top:0">📦 طلباتي وتتبع الشحن</h3><div id="ordersBox"></div></div><div class="sectionCard"><h3 style="margin-top:0">💰 سجل المدفوعات والتحويلات</h3><div id="paySummary"></div><div id="transfersBox"></div></div></div></div>
+<div class="loginWrap" id="loginModal" style="display:flex"><div class="loginBox"><div class="loginTop"><div class="loginLogo">💊</div><div class="loginTitle">Dawa<span>Amazon</span></div><div class="loginSub">GLOBAL PHARMA MARKETPLACE</div><div class="trustBadges"><span>🛡️ شركات مرخصة</span><span>⚡ توصيل سريع</span><span>📷 بحث ذكي</span></div></div><div class="loginBody"><div class="tabRow"><button type="button" class="tabBtn active" id="tabLogin" onclick="showLoginTab()">تسجيل الدخول</button><button type="button" class="tabBtn" id="tabRegister" onclick="showRegisterTab()">إنشاء حساب جديد</button></div><div id="loginForm"><div class="field"><label>📧 البريد الإلكتروني أو اسم الحساب</label><input id="loginUser" type="text" placeholder="example@pharma.com"></div><div class="field"><label>🔒 كلمة المرور</label><div class="passWrap"><input id="loginPass" type="password" placeholder="••••••••"><button type="button" class="passToggle" onclick="togglePass('loginPass')">👁️</button></div></div><div id="loginMsg" class="error"></div><button type="button" class="btnOrange" id="loginSubmitBtn" onclick="doLogin()">دخول إلى المنصة ←</button><div style="text-align:center;color:#64748b;font-size:12px;margin-top:12px">جديد؟ <button type="button" onclick="showRegisterTab()" style="border:0;background:transparent;color:var(--primary);font-weight:800">أنشئ حسابك مجاناً</button></div></div><div id="registerForm" style="display:none"><div class="field"><label>📧 البريد الإلكتروني</label><input id="regEmail" type="text" placeholder="pharmacy@example.com"></div><div style="display:flex;gap:8px"><div class="field" style="flex:1"><label>🔒 كلمة المرور</label><input id="regPass" type="password" placeholder="4 أحرف فأكثر"></div><div class="field" style="flex:1"><label>🔒 تأكيد المرور</label><input id="regPass2" type="password" placeholder="أعد الكتابة"></div></div><div class="field"><label>🏢 صفة الحساب</label></div><div class="roleRow"><button type="button" class="roleBtn active" data-role="pharmacy" onclick="setRole('pharmacy',this)">💊<br>صيدلية</button><button type="button" class="roleBtn" data-role="company" onclick="setRole('company',this)">🏢<br>شركة أدوية</button><button type="button" class="roleBtn" data-role="store" onclick="setRole('store',this)">🏬<br>مخزن أدوية</button></div><div class="field"><label id="nameLabel">🏪 اسم الصيدلية</label><input id="nameInp" type="text" placeholder="اكتب الاسم هنا..." oninput="updateNamePreview()"><div class="namePreview" id="namePreview">صيدلية</div></div><div class="field"><label>📱 رقم الموبايل</label><div class="phoneRow"><select id="phoneCode"><option value="+20">🇪🇬 +20 مصر</option><option value="+966">🇸🇦 +966 السعودية</option><option value="+971">🇦🇪 +971 الإمارات</option><option value="+965">🇰🇼 +965 الكويت</option><option value="+974">🇶🇦 +974 قطر</option><option value="+962">🇯🇴 +962 الأردن</option></select><input id="regPhone" type="text" placeholder="10xxxxxxxx"></div></div><div id="regMsg" class="error"></div><button type="button" class="btnOrange" id="registerSubmitBtn" onclick="doRegister()">إنشاء الحساب والمتابعة ✨</button><div style="text-align:center;color:#64748b;font-size:12px;margin-top:12px">عندك حساب؟ <button type="button" onclick="showLoginTab()" style="border:0;background:transparent;color:var(--primary);font-weight:800">دخول</button></div></div></div></div></div>
+<div class="locWrap" id="locationModal"><div class="locBox"><h2 style="text-align:center;margin-top:0">📍 حدد موقعك للتوصيل</h2><select id="govSelect" onchange="fillCities()"></select><select id="citySelect"></select><input id="areaInp" type="text" placeholder="اسم الشارع أو المنطقة"><button type="button" class="btnDark" onclick="detectLoc()" style="margin-top:6px">📡 تحديد موقعي تلقائياً (GPS)</button><button type="button" class="btnOrange" onclick="saveLoc()" style="margin-top:8px">حفظ الموقع والدخول للمنصة ✅</button></div></div>
 <script>
-function getLS(k,def){ try{ let v=localStorage.getItem(k); return v?JSON.parse(v):def; }catch(e){ return def; } }
-function setLS(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
-let users=getLS('dawa_users',[]);
-let meds=getLS('dawa',[]);
-let orders=getLS('dawa_orders',[]);
-let current=null;
-let userLoc=null;
-let cart=[]; let selRole='صيدلي'; let filter='all'; let tempImg=''; let tempProfileImg='';
-function save(){ setLS('dawa_users',users); setLS('dawa',meds); setLS('dawa_orders',orders); if(window.syncDawaToFirebase) window.syncDawaToFirebase(users,meds,orders); }
-function showToast(t){ let el=document.getElementById('toast'); el.innerText=t; el.classList.remove('hidden'); setTimeout(()=>el.classList.add('hidden'),3000); }
-function closeGate(){ document.getElementById('gate').classList.add('hidden'); }
-function openGate(){ document.getElementById('gate').classList.remove('hidden'); backToChoose(); }
-function closeLoc(){ document.getElementById('locModal').classList.add('hidden'); }
-function openLocModal(){ document.getElementById('locModal').classList.remove('hidden'); }
-function backToChoose(){ document.getElementById('stepChoose').classList.remove('hidden'); document.getElementById('stepLogin').classList.add('hidden'); document.getElementById('stepRegister').classList.add('hidden'); }
-function showLoginForm(){ document.getElementById('stepChoose').classList.add('hidden'); document.getElementById('stepLogin').classList.remove('hidden'); document.getElementById('stepRegister').classList.add('hidden'); document.getElementById('msgLogin').innerText=''; setTimeout(()=>document.getElementById('uName').focus(),50); }
-function showRegisterForm(){ document.getElementById('stepChoose').classList.add('hidden'); document.getElementById('stepLogin').classList.add('hidden'); document.getElementById('stepRegister').classList.remove('hidden'); document.getElementById('msgReg').innerText=''; setTimeout(()=>document.getElementById('rName').focus(),50); }
-function setRole(r){ selRole=r; ['r1','r2','r3'].forEach(id=>document.getElementById(id).classList.remove('sel')); document.getElementById(r==='صيدلي'?'r1':r==='شركة'?'r2':'r3').classList.add('sel'); }
-function previewImg(input){ if(!input.files||!input.files[0]) return; let reader=new FileReader(); reader.onload=function(e){ tempImg=e.target.result; let p=document.getElementById('imgPreview'); p.src=tempImg; p.style.display='block'; }; reader.readAsDataURL(input.files[0]); }
-function previewProfileImg(input){ if(!input.files||!input.files[0]) return; let reader=new FileReader(); reader.onload=function(e){ tempProfileImg=e.target.result; let p=document.getElementById('profilePreview'); p.src=tempProfileImg; p.style.display='block'; }; reader.readAsDataURL(input.files[0]); }
-function changeMyImg(input){ if(!input.files||!input.files[0]||!current) return; let reader=new FileReader(); reader.onload=function(e){ current.img=e.target.result; let idx=users.findIndex(u=>u.name===current.name&&u.pass===current.pass&&u.role===current.role); if(idx>=0) users[idx].img=current.img; save(); showToast('تم تغيير صورة المكان ✅'); renderAll(); }; reader.readAsDataURL(input.files[0]); }
-function doRegister(){
-  let n=document.getElementById('rName').value.trim(), email=document.getElementById('rEmail').value.trim(), phone=document.getElementById('rPhone').value.trim(), p=document.getElementById('rPass').value, p2=document.getElementById('rPass2').value;
-  let msg=document.getElementById('msgReg');
-  if(!n){ msg.innerText='اكتب اسم الحساب الأول'; return; }
-  if(p.length<4){ msg.innerText='كلمة المرور لازم تكون 4 حروف على الأقل'; return; }
-  if(p!==p2){ msg.innerText='تأكيد كلمة المرور مش مطابق'; return; }
-  let passExists = users.find(u=>u.pass===p);
-  if(passExists){ msg.innerText='الباسورد ده مستخدم قبل كده، اكتب باسورد تاني غير ده'; return; }
-  users.push({name:n,email,phone,role:selRole,pass:p,img:tempProfileImg,loc:null,display:n});
-  current=users[users.length-1]; save();
-  tempProfileImg=''; document.getElementById('profilePreview').style.display='none';
-  showToast('تم إنشاء الحساب بنجاح 🎉');
-  closeGate(); openLocModal(); renderAll(); go('home');
-  setTimeout(()=>document.getElementById('city').focus(),100);
+function $(id){return document.getElementById(id)}
+function safeGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function safeSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+var EGYPT_GOVS={"البحيرة":["دمنهور","كفر الدوار","إيتاي البارود","أبو حمص","رشيد","إدكو","كوم حمادة","الدلنجات"],"القاهرة":["مدينة نصر","مصر الجديدة","المعادي","التجمع الخامس","شبرا","الزمالك","حلوان"],"الجيزة":["الدقي","المهندسين","6 أكتوبر","الشيخ زايد","الهرم","فيصل"],"الاسكندرية":["سموحة","سيدي جابر","محطة الرمل","المنتزه","العجمي"],"الدقهلية":["المنصورة","طلخا","ميت غمر"],"الغربية":["طنطا","المحلة الكبرى","كفر الزيات"],"الشرقية":["الزقازيق","العاشر من رمضان","بلبيس"],"القليوبية":["بنها","شبرا الخيمة","قليوب"],"المنوفية":["شبين الكوم","منوف","السادات"],"كفر الشيخ":["كفر الشيخ","دسوق","فوه"],"دمياط":["دمياط","دمياط الجديدة"],"بورسعيد":["حي الشرق","بورفؤاد"],"الاسماعيلية":["الإسماعيلية","فايد"],"السويس":["السويس"],"الفيوم":["الفيوم","سنورس"],"بني سويف":["بني سويف"],"المنيا":["المنيا","ملوي"],"اسيوط":["أسيوط"],"سوهاج":["سوهاج","جرجا"],"قنا":["قنا","نجع حمادي"],"الاقصر":["الأقصر"],"اسوان":["أسوان","كوم أمبو"],"مطروح":["مرسى مطروح","العلمين"],"البحر الاحمر":["الغردقة"],"الوادي الجديد":["الخارجة"],"شمال سيناء":["العريش"],"جنوب سيناء":["شرم الشيخ","دهب"]};
+var DEFAULT_MEDS=[
+{id:"m1",nameAr:"بانادول إكسترا 24 قرص",nameEn:"Panadol Extra 24 Tabs",type:"مسكن",price:42,stock:120,discount:20,expire:"2027-06-15",sellerName:"شركة المتحدة للأدوية",sellerType:"company",img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400"},
+{id:"m2",nameAr:"أوجمنتين 1 جم مضاد حيوي",nameEn:"Augmentin 1g 14 Tabs",type:"مضاد حيوي",price:118,stock:85,discount:35,expire:"2026-09-20",sellerName:"شركة ابن سينا فارما",sellerType:"company",img:"https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=400"},
+{id:"m3",nameAr:"فيتامين سي 1000 فوار",nameEn:"Vitacid C 1000mg",type:"فيتامين",price:36,stock:200,discount:30,expire:"2027-12-31",sellerName:"مخزن النيل الدوائي",sellerType:"store",img:"https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=400"},
+{id:"m4",nameAr:"كونكور 5 مجم للضغط",nameEn:"Concor 5mg 30 Tabs",type:"ضغط",price:68,stock:60,discount:15,expire:"2026-04-10",sellerName:"شركة المتحدة للأدوية",sellerType:"company",img:"https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400"},
+{id:"m5",nameAr:"أنتينال مطهر معوي",nameEn:"Antinal 200mg Caps",type:"معدة",price:32,stock:150,discount:25,expire:"2027-03-01",sellerName:"مخزن الدلتا للأدوية",sellerType:"store",img:"https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=400"},
+{id:"m6",nameAr:"بروفين شراب للأطفال",nameEn:"Brufen Syrup 100ml",type:"اطفال",price:28,stock:95,discount:40,expire:"2027-08-30",sellerName:"شركة ابن سينا فارما",sellerType:"company",img:"https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=400"}
+];
+var me=safeGet("dawa_me",null);var allUsers=safeGet("dawa_all_users",[]);var allMeds=[];
+var cart={},filter="all",selectedType="",selectedRole="pharmacy",notifFilter="all";
+var camDetectedText="",currentProd=null,qrScanner=null,qrStarted=false,prodQty=1;
+var orders=[];var favs=safeGet("dawa_favs",[]);var notifs=[];
+var ratings=safeGet("dawa_ratings",{"شركة المتحدة للأدوية":[5,5,4],"شركة ابن سينا فارما":[5,4,5],"مخزن النيل الدوائي":[4,5]});
+var heroIndex=0;var editingId=null;
+async function syncFromSupabase(){
+  try{
+    var r1=await supabaseClient.from('meds').select('*').order('created_at',{ascending:false});
+    if(r1.data && r1.data.length){ allMeds=r1.data.map(function(m){return {id:m.id,nameAr:m.name_ar,nameEn:m.name_en,type:m.type,price:Number(m.price),stock:m.stock,discount:m.discount,expire:m.expire,sellerName:m.seller_name,sellerType:m.seller_type,img:m.img||"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400",seller_id:m.seller_id}}); }
+    else { allMeds=DEFAULT_MEDS; for(var i=0;i<DEFAULT_MEDS.length;i++){var d=DEFAULT_MEDS[i]; await supabaseClient.from('meds').insert({seller_name:d.sellerName,seller_type:d.sellerType,name_ar:d.nameAr,name_en:d.nameEn,type:d.type,price:d.price,stock:d.stock,discount:d.discount,expire:d.expire,img:d.img});} }
+    var r2=await supabaseClient.from('orders').select('*, order_items(*)').order('created_at',{ascending:false});
+    if(r2.data){ orders=r2.data.map(function(o){return {id:o.code,db_id:o.id,buyer:o.buyer_name,seller:o.seller_name,buyer_id:o.buyer_id,seller_id:o.seller_id,items:(o.order_items||[]).map(function(it){return {nameAr:it.name_ar,qty:it.qty,price:Number(it.price),expire:it.expire}}),total:Number(o.total),status:o.status,date:new Date(o.created_at).toLocaleDateString('ar-EG')}}); }
+    var r3=await supabaseClient.from('notifications').select('*').order('created_at',{ascending:false}).limit(50);
+    if(r3.data){ notifs=r3.data.map(function(n){return {id:n.id,to:n.to_name,text:n.text,orderId:n.order_code,date:new Date(n.created_at).toLocaleString('ar-EG'),read:n.is_read}}); }
+  }catch(e){ console.log('supabase sync error',e); if(!allMeds.length) allMeds=DEFAULT_MEDS; }
+  refreshAll();
 }
-function doLogin(){
-  let n=document.getElementById('uName').value.trim(), p=document.getElementById('uPass').value;
-  let msg=document.getElementById('msgLogin');
-  if(!n||!p){ msg.innerText='اكتب اسم الحساب وكلمة المرور'; return; }
-  let u=users.find(x=>x.name===n&&x.pass===p&&x.role===selRole);
-  if(!u){ msg.innerText='الاسم أو كلمة المرور غلط، أو نوع الحساب غلط'; return; }
-  current=u;
-  userLoc = u.loc || null;
-  closeGate(); closeLoc();
-  showToast('أهلاً بيك 👋');
-  renderAll(); go('home');
-}
-function logout(){ current=null; userLoc=null; openGate(); closeLoc(); renderAll(); }
-function openLoc(){ openLocModal(); if(userLoc){ document.getElementById('gov').value=userLoc.gov||""; document.getElementById('city').value=userLoc.city||""; document.getElementById('address').value=userLoc.address||""; } }
-function saveLoc(){
-  let g=document.getElementById('gov').value, c=document.getElementById('city').value.trim(), a=document.getElementById('address').value.trim();
-  if(!g){ alert('اختر المحافظة الأول'); return; }
-  if(!c){ alert('اكتب المدينة / المركز'); return; }
-  userLoc={gov:g,city:c,address:a};
-  if(current){
-    let same = users.filter(u=>u.name===current.name&&u.role===current.role).length;
-    if(same>1){ current.display = current.name+" ("+c+" - "+g+")"; } else { current.display = current.name; }
-    current.loc=userLoc;
-    let idx = users.findIndex(u=>u.name===current.name&&u.pass===current.pass&&u.role===current.role);
-    if(idx>=0){ users[idx].display=current.display; users[idx].loc=userLoc; }
-    save();
-  }
-  closeLoc(); showToast('تم حفظ موقعك: '+c+' - '+g); renderAll(); go('home');
-}
-function go(p){
-  if(!current){ openGate(); return; }
-  ['pageHome','pageYou','pageCart','pageMenu'].forEach(id=>document.getElementById(id).classList.add('hidden'));
-  document.getElementById('page'+p.charAt(0).toUpperCase()+p.slice(1)).classList.remove('hidden');
-  ['navHome','navYou','navCart','navMenu'].forEach(id=>document.getElementById(id).classList.remove('active'));
-  document.getElementById('nav'+p.charAt(0).toUpperCase()+p.slice(1)).classList.add('active');
-  renderAll();
-}
-function finalPrice(m){ let makhzan=m.p*(1-(m.d||0)/100); let sherka=(m.p*10)/(10+(m.b||0)); let best=Math.min(makhzan,sherka); return {makhzan,sherka,best}; }
-function getSellerImg(name){ let u=users.find(x=>(x.display||x.name)===name); return u?u.img:""; }
-function addMed(){
-  if(!current||current.role==='صيدلي'){alert('يجب الدخول كشركة أو مخزن');return}
-  let n=document.getElementById('mName').value, p=+document.getElementById('mPrice').value, b=+document.getElementById('mBonus').value||0, d=+document.getElementById('mDiscount').value||0, q=+document.getElementById('mQty').value||0;
-  if(!n||!p){alert('اكتب اسم الدواء والسعر');return}
-  let sellerName = current.display || current.name;
-  meds.push({c:sellerName,sellerType:current.role,n,p,b,d,q,img:tempImg}); save();
-  tempImg=''; document.getElementById('mName').value=""; document.getElementById('mImg').value=""; document.getElementById('imgPreview').style.display='none';
-  showToast('تمت إضافة الدواء بصورته ✅'); renderAll();
-}
-function filterType(t){ filter=t; document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); document.getElementById(t==='all'?'chipAll':t==='شركة'?'chipCompany':t==='مخزن'?'chipStore':'chipCheap').classList.add('active'); renderHome(); }
-function openSeller(name){
-  let u=users.find(x=>(x.display||x.name)===name);
-  let sellerMeds=meds.filter(m=>m.c===name);
-  let imgHtml = u&&u.img ? "<img src='"+u.img+"'>" : "<div class='ph'>🏢</div>";
-  let info = u ? "<p style='color:#666;margin:6px 0'>"+(u.role||"")+" • "+(u.loc?u.loc.city+" - "+u.loc.gov:"موقع غير محدد")+"</p><p>📧 "+(u.email||"")+"<br>📱 "+(u.phone||"")+"</p><div class='contactRow'><a href='mailto:"+(u.email||"")+"'>📧 إرسال إيميل</a><a class='green' href='tel:"+(u.phone||"")+"'>📞 اتصل</a></div>" : "<p>بائع</p>";
-  let medsHtml = sellerMeds.length ? sellerMeds.map(m=>{ let r=finalPrice(m); let idx=meds.indexOf(m); let im=m.img?"<img src='"+m.img+"'>":"💊"; return "<div class='card'><div class='img'>"+im+"</div><h3>"+m.n+"</h3><div><span class='price'>"+r.best.toFixed(2)+" ج.م</span> <span class='old'>"+m.p+" ج.م</span></div><div style='font-size:12px;color:#666'>خصم "+(m.d||0)+"% • بونص +"+(m.b||0)+" • المتاح: "+m.q+"</div><div class='qtyRow'>الكمية: <input id='sq_"+idx+"' type='number' value='1' min='1'></div><button class='btn' onclick='addCart("+idx+")'>أضف إلى السلة</button></div>"; }).join("") : "<p>لا توجد أصناف متاحة حالياً.</p>";
-  document.getElementById('sellerContent').innerHTML="<div class='sellerHeader'>"+imgHtml+"<div><h2>"+name+"</h2>"+info+"</div></div><h3 style='margin:18px 0 10px'>الأصناف المتاحة ("+sellerMeds.length+")</h3><div class='grid'>"+medsHtml+"</div>";
-  document.getElementById('sellerModal').classList.remove('hidden');
-}
-function closeSeller(){ document.getElementById('sellerModal').classList.add('hidden'); }
-function renderHome(){
-  let s=(document.getElementById('search').value||"").trim().toLowerCase();
-  let list=meds.filter(m=>m.n.toLowerCase().includes(s));
-  if(filter!=='all'&&filter!=='cheapest') list=list.filter(m=>m.sellerType===filter);
-  if(filter==='cheapest'){ let by={}; list.forEach(m=>{ if(!by[m.n]||finalPrice(m).best<finalPrice(by[m.n]).best) by[m.n]=m; }); list=Object.values(by); }
-  else list.sort((a,b)=>finalPrice(a).best-finalPrice(b).best);
-  document.getElementById('homeTitle').innerText = s ? "نتائج البحث: "+list.length+" عرض" : "كل الأدوية - "+list.length+" عرض";
-  if(!list.length){ document.getElementById('grid').innerHTML="<p>لا توجد نتائج. أضف أدوية من حساب شركة أو مخزن.</p>"; return; }
-  let cheapestBy={}; meds.forEach(m=>{ if(!cheapestBy[m.n]||finalPrice(m).best<finalPrice(cheapestBy[m.n]).best) cheapestBy[m.n]=m; });
-  document.getElementById('grid').innerHTML=list.map(m=>{
-    let r=finalPrice(m); let isBest=cheapestBy[m.n]===m; let idx=meds.indexOf(m);
-    let imgHtml = m.img ? "<img src='"+m.img+"'>" : "💊";
-    let sImg = getSellerImg(m.c); let sImgHtml = sImg ? "<img src='"+sImg+"' onclick=\"openSeller('"+m.c.replace(/'/g,"\\'")+"')\">" : "<span style='font-size:22px;cursor:pointer' onclick=\"openSeller('"+m.c.replace(/'/g,"\\'")+"')\">🏢</span>";
-    return "<div class='card'><div class='img'>"+imgHtml+"</div><h3>"+m.n+"</h3><div class='seller'>"+sImgHtml+" من: <b onclick=\"openSeller('"+m.c.replace(/'/g,"\\'")+"')\">"+m.c+"</b> • "+m.sellerType+"</div><div style='margin:7px 0;display:flex;gap:5px;flex-wrap:wrap'><span class='tag'>خصم "+(m.d||0)+"%</span><span class='tag2'>بونص +"+(m.b||0)+"</span>"+(isBest?"<span class='tag3'>⭐ الأرخص</span>":"")+"</div><div><span class='price'>"+r.best.toFixed(2)+" ج.م</span> <span class='old'>"+m.p+" ج.م</span></div><div style='font-size:12px;color:#666;margin-top:4px'>مخزن: "+r.makhzan.toFixed(2)+" • شركة: "+r.sherka.toFixed(2)+" • المتاح: "+m.q+"</div><div class='qtyRow'>الكمية: <input id='q_"+idx+"' type='number' value='1' min='1'></div><button class='btn' onclick='addCart("+idx+")'>أضف إلى السلة</button></div>";
-  }).join("");
-}
-function addCart(idx){
-  let m=meds[idx]; let want=+document.getElementById('q_'+idx).value; if(!want) want=+document.getElementById('sq_'+idx).value;
-  if(!current){ openGate(); return; }
-  if(!want||want<=0){alert('اكتب كمية صحيحة');return}
-  if(want>m.q){ alert("الكمية المطلوبة غير متوفرة\nالمطلوب: "+want+"\nالمتاح في "+m.c+": "+m.q+" فقط"); return; }
-  let r=finalPrice(m); cart.push({n:m.n,c:m.c,price:r.best,qty:want,medIdx:idx}); showToast('تمت الإضافة إلى السلة'); renderCart(); closeSeller();
-}
-function renderCart(){
-  document.getElementById('cartCount').innerText=cart.length;
-  if(!cart.length){ document.getElementById('cartBox').innerHTML="<p>السلة فارغة.</p>"; document.getElementById('total').innerText="0"; return; }
-  let total=0; let h="";
-  cart.forEach((it,i)=>{ let sub=it.price*it.qty; total+=sub; h+="<div class='orderBox'>"+it.n+" من "+it.c+" - "+it.qty+" × "+it.price.toFixed(2)+" = "+sub.toFixed(2)+" ج.م <button onclick='cart.splice("+i+",1);renderCart()' style='border:none;background:none;cursor:pointer'>🗑️</button></div>"; });
-  document.getElementById('cartBox').innerHTML=h; document.getElementById('total').innerText=total.toFixed(2);
-  if(current){ document.getElementById('orderEmail').value=current.email||""; document.getElementById('orderPhone').value=current.phone||""; }
-}
-function sendOrder(){
-  if(!cart.length){alert('السلة فارغة');return}
-  if(!userLoc){ openLocModal(); return; }
-  let email=document.getElementById('orderEmail').value.trim();
-  let phone=document.getElementById('orderPhone').value.trim();
-  if(!email){ alert('اكتب إيميل الصيدلية'); return; }
-  if(!phone){ alert('اكتب رقم موبايل الصيدلية عشان الدليفري يتواصل معاك'); return; }
-  let total=cart.reduce((s,it)=>s+it.price*it.qty,0);
-  cart.forEach(it=>{ meds[it.medIdx].q-=it.qty; });
-  let pharmaName = current.display || current.name;
-  let sellerEmails = [];
-  cart.forEach(it=>{ let seller = users.find(u=> (u.display||u.name)===it.c ); if(seller && seller.email) sellerEmails.push(seller.email); });
-  orders.push({pharma:pharmaName, pharmaEmail:email, pharmaPhone:phone, loc:userLoc, items:cart.map(x=>({n:x.n,c:x.c,price:x.price,qty:x.qty})), total, status:"pending", date:new Date().toLocaleString('ar-EG'), sellerEmails});
-  cart=[]; save(); renderAll();
-  let subject = encodeURIComponent("طلب جديد من "+pharmaName+" - DawaAmazon");
-  let body = encodeURIComponent("طلب جديد من صيدلية: "+pharmaName+"\nالموقع: "+userLoc.city+" - "+userLoc.gov+" - "+(userLoc.address||"")+"\nالموبايل: "+phone+"\nالايميل: "+email+"\n\nالطلبات:\n"+orders[orders.length-1].items.map(it=>it.n+" من "+it.c+" × "+it.qty+" = "+(it.price*it.qty).toFixed(2)).join("\n")+"\n\nالاجمالي: "+total.toFixed(2)+" ج.م");
-  if(sellerEmails.length){ window.open("mailto:"+sellerEmails.join(",")+"?subject="+subject+"&body="+body, "_blank"); }
-  showToast('تم إرسال الطلب، وتم فتح الايميل للشركات ✅');
-}
-function changeOrder(i,st){ orders[i].status=st; save(); renderAll(); showToast(st==="accepted"?"تم قبول الطلب":"تم رفض الطلب"); }
-function delMed(i){ meds.splice(i,1); save(); renderAll(); }
-function updateQty(i,v){ meds[i].q=+v; save(); renderAll(); }
-function clearAll(){ if(confirm('مسح كل البيانات؟')){ try{localStorage.clear();}catch(e){} location.reload(); } }
-function renderAll(){
-  document.getElementById('userLabel').innerText = current ? current.role+" : "+(current.display||current.name) : "👤 زائر";
-  document.getElementById('locText').innerText = userLoc ? userLoc.city+" - "+userLoc.gov : "اختر موقعك";
-  if(current){
-    document.getElementById('curUser').innerText=current.display||current.name;
-    document.getElementById('curRole').innerText=current.role;
-    document.getElementById('curContact').innerText=(current.email||"")+" • "+(current.phone||"");
-    document.getElementById('myAvatar').innerHTML = current.img ? "<img class='avatarBig' src='"+current.img+"'>" : "<span style='font-size:45px'>🏢</span>";
-    let isSeller=current.role!=='صيدلي';
-    document.getElementById('sellerAdd').classList.toggle('hidden', !isSeller);
-    document.getElementById('pharmaDash').classList.toggle('hidden', isSeller);
-    let sellerName = current.display||current.name;
-    let my=meds.filter(m=>m.c===sellerName);
-    let h=""; my.forEach(m=>{ let ri=meds.indexOf(m); let r=finalPrice(m); let imgHtml=m.img?"<img src='"+m.img+"' style='width:50px;height:50px;object-fit:cover;border-radius:8px'>":"💊"; h+="<div class='orderBox'>"+imgHtml+" <b>"+m.n+"</b> - السعر: "+m.p+" - النهائي: "+r.best.toFixed(2)+" - بونص: "+m.b+" - خصم: "+m.d+"% - الكمية: <input style='width:70px' type='number' value='"+m.q+"' onchange='updateQty("+ri+",this.value)'> <button onclick='delMed("+ri+")' style='border:none;background:none'>🗑️</button></div>"; });
-    document.getElementById('myMeds').innerHTML=h||"<p>لم تضف أدوية بعد.</p>";
-    let myO=orders.filter(o=>o.items.some(it=>it.c===sellerName));
-    let oh=""; myO.forEach(o=>{ let ri=orders.indexOf(o); let mine=o.items.filter(it=>it.c===sellerName); let tot=mine.reduce((s,it)=>s+it.price*it.qty,0); oh+="<div class='orderBox'>من: "+o.pharma+" - الموقع: "+(o.loc?o.loc.city+" - "+o.loc.gov:"")+" - "+o.date+"<br>"+mine.map(it=>it.n+" × "+it.qty+" = "+(it.price*it.qty).toFixed(2)+" ج.م").join("<br>")+"<br><b>إجماليك: "+tot.toFixed(2)+" ج.م</b><br>📧 ايميل الصيدلية: "+(o.pharmaEmail||"")+"<br>📱 موبايل الصيدلية: "+(o.pharmaPhone||"")+"<div class='contactRow'><a href='mailto:"+(o.pharmaEmail||"")+"'>📧 رد على الايميل</a><a class='green' href='tel:"+(o.pharmaPhone||"")+"'>📞 اتصل بالصيدلية</a></div> - "; if(o.status==="pending") oh+="<span class='badgeP'>في انتظارك</span> <button class='btn' style='width:auto;padding:6px 12px;background:#198754;color:white' onclick='changeOrder("+ri+",\"accepted\")'>قبول</button> <button class='btn' style='width:auto;padding:6px 12px;background:#cc0c39;color:white' onclick='changeOrder("+ri+",\"rejected\")'>رفض</button>"; if(o.status==="accepted") oh+="<span class='badge'>تم القبول</span>"; if(o.status==="rejected") oh+="<span class='badgeR'>تم الرفض</span>"; oh+="</div>"; });
-    document.getElementById('myOrdersSeller').innerHTML=oh||"<p>لا توجد طلبات بعد.</p>";
-    let phO=orders.filter(o=>o.pharma===sellerName);
-    let ph=""; phO.forEach((o,i)=>{ ph+="<div class='orderBox'>طلب #"+(i+1)+" - "+o.date+" - "+o.total.toFixed(2)+" ج.م - "+(o.status==="pending"?"<span class='badgeP'>في انتظار الشركة</span>":o.status==="accepted"?"<span class='badge'>تم القبول</span>":"<span class='badgeR'>تم الرفض</span>")+"<br>"+o.items.map(it=>it.n+" ("+it.c+") × "+it.qty).join(" ، ")+"<br>📧 "+(o.pharmaEmail||"")+" • 📱 "+(o.pharmaPhone||"")+"</div>"; });
-    document.getElementById('myOrdersPharma').innerHTML=ph||"<p>لم ترسل طلبات بعد.</p>";
-  }
-  renderHome(); renderCart();
-}
-// تشغيل Enter بشكل عام - لو النافذة مفتوحة
-document.addEventListener('keydown', function(e){
-  if(e.key!=='Enter') return;
-  // لو نافذة الموقع مفتوحة، Enter = حفظ الموقع
-  if(!document.getElementById('locModal').classList.contains('hidden')){ saveLoc(); return; }
-  // لو نافذة الدخول مفتوحة
-  if(!document.getElementById('gate').classList.contains('hidden')){
-    if(!document.getElementById('stepLogin').classList.contains('hidden')){ doLogin(); return; }
-    if(!document.getElementById('stepRegister').classList.contains('hidden')){ doRegister(); return; }
-  }
-});
-setRole('صيدلي'); backToChoose();
-openGate(); closeLoc();
-renderAll();
-</script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAietmcfj-gm772eVoIx-wSwKoTIEWtEJk",
-  authDomain: "dawa-2a291.firebaseapp.com",
-  projectId: "dawa-2a291",
-  storageBucket: "dawa-2a291.firebasestorage.app",
-  messagingSenderId: "41463313328",
-  appId: "1:41463313328:web:e2d8090fe3f4af8dd1dc75",
-  measurementId: "G-YSC8QQ1SBR"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-window.syncDawaToFirebase = async function(users, meds, orders) {
-  try {
-    await setDoc(doc(db, "dawa_data", "main"), {
-      users: users || [],
-      meds: meds || [],
-      orders: orders || [],
-      updatedAt: new Date()
-    });
-    console.log("اتحفظ في Firebase");
-  } catch(e) {
-    console.log("Firebase error", e);
-  }
-};
-
-window.loadDawaFromFirebase = async function() {
-  try {
-    const snap = await getDoc(doc(db, "dawa_data", "main"));
-    if (snap.exists()) return snap.data();
-  } catch(e) { console.log(e); }
-  return null;
-};
-console.log("Firebase ready");
+function showToast(msg,type){type=type||"info";var t=$("toast");if(!t)return;$("toastMsg").textContent=msg;t.className="toastWrap show "+type;clearTimeout(t._timer);t._timer=setTimeout(function(){t.className="toastWrap"},3500)}
+function togglePass(id){var i=$(id);if(!i)return;i.type=i.type==="password"?"text":"password"}
+function isValidEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)}
+function showLoginTab(){$("tabLogin").classList.add("active");$("tabRegister").classList.remove("active");$("loginForm").style.display="block";$("registerForm").style.display="none";if($("loginMsg"))$("loginMsg").textContent=""}
+function showRegisterTab(){$("tabRegister").classList.add("active");$("tabLogin").classList.remove("active");$("loginForm").style.display="none";$("registerForm").style.display="block";if($("regMsg"))$("regMsg").textContent="";updateNamePreview()}
+function setRole(r,btn){document.querySelectorAll(".roleBtn").forEach(function(x){x.classList.remove("active")});if(btn)btn.classList.add("active");selectedRole=r;updateNamePreview()}
+function getRoleWord(){return selectedRole==="pharmacy"?"صيدلية":selectedRole==="company"?"شركة":"مخزن"}
+function updateNamePreview(){var n=$("nameInp")?$("nameInp").value.trim():"";var w=getRoleWord();if($("nameLabel"))$("nameLabel").textContent="🏪 اسم "+w;if($("namePreview"))$("namePreview").textContent=n?w+" "+n:w}
+async function doLogin(){var u=$("loginUser").value.trim().toLowerCase();var p=$("loginPass").value;if($("loginMsg"))$("loginMsg").textContent="";if(!u||!p){$("loginMsg").textContent="اكتب البريد وكلمة المرور";return}var f=null;for(var i=0;i<allUsers.length;i++){if((allUsers[i].email||"").toLowerCase()===u||(allUsers[i].name||"").toLowerCase()===u){f=allUsers[i];break}}if(!f){var res=await supabaseClient.from('users').select('*').eq('email',u).single(); if(res.data){ f={email:res.data.email,pass:localStorage.getItem('pass_'+u)||p,role:res.data.role,name:res.data.name,phone:res.data.phone,location:{gov:res.data.gov,city:res.data.city,area:res.data.area},db_id:res.data.id}; } }if(!f){$("loginMsg").textContent="الحساب غير مسجل — دوس إنشاء حساب جديد";return}if(f.pass!==p && localStorage.getItem('pass_'+u)!==p){ if(f.pass!==p){$("loginMsg").textContent="كلمة المرور غير صحيحة ❌";return} }me=f;safeSet("dawa_me",me);enterApp();showToast("أهلاً بعودتك يا "+me.name+" 👋","success")}
+async function doRegister(){var email=$("regEmail").value.trim().toLowerCase();var pass=$("regPass").value;var pass2=$("regPass2").value;var raw=$("nameInp").value.trim();var phone=$("regPhone").value.trim();var code=$("phoneCode").value;if($("regMsg"))$("regMsg").textContent="";if(!isValidEmail(email)){$("regMsg").textContent="اكتب بريد صحيح";return}if(pass.length<4){$("regMsg").textContent="كلمة المرور 4 أحرف فأكثر";return}if(pass!==pass2){$("regMsg").textContent="كلمتا المرور غير متطابقتين";return}if(!raw){$("regMsg").textContent="اكتب اسم "+getRoleWord();return}if(phone.length<7){$("regMsg").textContent="اكتب رقم موبايل صحيح";return}for(var i=0;i<allUsers.length;i++){if((allUsers[i].email||"").toLowerCase()===email){$("regMsg").textContent="البريد مسجل بالفعل، جرب دخول";return}}var full=raw.indexOf(getRoleWord())===0?raw:getRoleWord()+" "+raw;var ins=await supabaseClient.from('users').insert({email:email,name:full,role:selectedRole,phone:code+phone}).select().single();me={email:email,pass:pass,role:selectedRole,name:full,phone:code+phone,location:null,db_id:ins.data?ins.data.id:null};allUsers.push(me);safeSet("dawa_all_users",allUsers);safeSet("dawa_me",me);localStorage.setItem('pass_'+email,pass);$("loginModal").style.display="none";initGovs();$("locationModal").style.display="flex";showToast("تم إنشاء الحساب! اختر موقعك 📍","success")}
+function doLogout(){me=null;cart={};editingId=null;localStorage.removeItem("dawa_me");closePage("youPage");$("mainApp").style.display="none";$("loginModal").style.display="flex";showLoginTab();showToast("تم تسجيل الخروج","info")}
+function enterApp(){if($("loginModal"))$("loginModal").style.display="none";if(!me.location){initGovs();$("locationModal").style.display="flex";return}applyLocation(me.location);$("userNameTop").textContent=me.name;$("addMedSection").style.display=(me.role==="company"||me.role==="store")?"block":"none";$("mainApp").style.display="block";refreshAll();syncFromSupabase()}
+function initGovs(){var g=$("govSelect");if(!g)return;if(!g.options.length){g.innerHTML=Object.keys(EGYPT_GOVS).map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>'}).join("")}fillCities()}
+function fillCities(){var gov=$("govSelect").value||"البحيرة";var c=EGYPT_GOVS[gov]||["المركز"];$("citySelect").innerHTML=c.map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>'}).join("")}
+function detectLoc(){if(!navigator.geolocation){showToast("المتصفح لا يدعم GPS","error");return}navigator.geolocation.getCurrentPosition(function(p){$("areaInp").value="GPS ("+p.coords.latitude.toFixed(3)+", "+p.coords.longitude.toFixed(3)+")";showToast("تم التقاط موقعك ✅","success")},function(){showToast("تعذر الوصول للموقع","error")})}
+async function saveLoc(){var loc={gov:$("govSelect").value,city:$("citySelect").value,area:$("areaInp").value.trim()||"وسط المدينة"};me.location=loc;for(var i=0;i<allUsers.length;i++){if(allUsers[i].email===me.email)allUsers[i].location=loc}safeSet("dawa_me",me);safeSet("dawa_all_users",allUsers);if(me.db_id){ await supabaseClient.from('users').update({gov:loc.gov,city:loc.city,area:loc.area}).eq('id',me.db_id); }$("locationModal").style.display="none";enterApp();showToast("تم حفظ موقعك: "+loc.city+" 📍","success")}
+function applyLocation(loc){$("deliverTo").textContent=loc.city+" - "+loc.gov}
+function openPage(id){if(id==="youPage")renderProfile();if(id==="cartPage")renderCart();if(id==="menuPage"){$(id).style.display="block";try{renderOrders()}catch(e){}try{renderMyMeds()}catch(e){}try{renderTransfers()}catch(e){}if(me&&(me.role==="company"||me.role==="store")){var s=$("addMedSection");if(s)s.style.display="block"}return}$(id).style.display="block"}
+function closePage(id){$(id).style.display="none"}
+function navGo(tab,el){document.querySelectorAll(".bottomNav div").forEach(function(d){d.classList.remove("active")});if(el)el.classList.add("active");closePage("youPage");closePage("cartPage");closePage("menuPage");closePage("companyPage");if(tab==="you")openPage("youPage");if(tab==="cart")openPage("cartPage");if(tab==="menu")openMenuPage(el)}
+function openMenuPage(el){document.querySelectorAll(".bottomNav div").forEach(function(d){d.classList.remove("active")});if(el)el.classList.add("active");var mb=$("menuBtn");if(mb)mb.classList.add("active");closePage("youPage");closePage("cartPage");closePage("companyPage");var page=$("menuPage");if(!page){showToast("صفحة القائمة مش موجودة","error");return}page.style.display="block";try{renderOrders()}catch(e){}try{renderMyMeds()}catch(e){}try{renderTransfers()}catch(e){}if(me&&(me.role==="company"||me.role==="store")){var sec=$("addMedSection");if(sec)sec.style.display="block"}setTimeout(function(){page.scrollTo({top:0,behavior:"smooth"})},100)}
+function refreshAll(){renderMeds();renderTrusted();renderBigDiscount();updateHeroBigDeal();renderFavs();renderCart();renderMyMeds();renderMyMedsProfile();renderNotifBadge();renderExpiryMarquee();renderTransfers()}
+function showSlide(i){heroIndex=i;document.querySelectorAll(".heroSlide").forEach(function(s,idx){s.classList.toggle("active",idx===i)});document.querySelectorAll(".heroDot").forEach(function(d,idx){d.classList.toggle("active",idx===i)})}
+setInterval(function(){if($("mainApp")&&$("mainApp").style.display==="block")showSlide((heroIndex+1)%3)},5000);
+function openBigDeal(){if(!allMeds.length)return;var b=allMeds.slice().sort(function(a,b){return (b.discount||0)-(a.discount||0)})[0];openProduct(b)}
+function updateHeroBigDeal(){if(!allMeds.length)return;var b=allMeds.slice().sort(function(a,b){return (b.discount||0)-(a.discount||0)})[0];$("heroBigTitle").innerHTML="🔥 أكبر خصم: "+(b.discount||15)+"%";$("heroBigBtn").textContent=b.nameAr||b.nameEn;$("heroBigSub").textContent="من "+b.sellerName+" بسعر "+b.price+" ج.م"}
+function setType(t,btn){selectedType=t;document.querySelectorAll("#newHereBar button").forEach(function(b){b.classList.remove("active")});if(btn)btn.classList.add("active");renderMeds()}
+function showAllMeds(btn){filter="all";selectedType="";if($("search"))$("search").value="";document.querySelectorAll(".fBtn").forEach(function(x){x.classList.remove("active");x.style.background="#fff";x.style.color="#111"});document.querySelectorAll("#newHereBar button").forEach(function(b){b.classList.remove("active")});var fc=document.querySelector("#newHereBar button");if(fc)fc.classList.add("active");if(btn){btn.classList.add("active");btn.style.background="var(--dark)";btn.style.color="#fff"}renderMeds();document.getElementById("medsGrid").scrollIntoView({behavior:"smooth"});showToast("عرض كل الأدوية ✅","success")}
+function setFilter(f,btn){document.querySelectorAll(".fBtn").forEach(function(x){x.classList.remove("active");x.style.background="#fff";x.style.color="#111"});if(btn){btn.classList.add("active");btn.style.background="var(--dark)";btn.style.color="#fff"}filter=f;renderMeds()}
+function displayName(m){return (m.nameAr&&m.nameEn)?m.nameAr+" - "+m.nameEn:(m.nameAr||m.nameEn||"")}
+function matchMed(m,q){if(!q)return true;q=q.toLowerCase();return (m.nameAr||"").toLowerCase().indexOf(q)!==-1||(m.nameEn||"").toLowerCase().indexOf(q)!==-1||(m.type||"").toLowerCase().indexOf(q)!==-1||(m.sellerName||"").toLowerCase().indexOf(q)!==-1}
+function getRating(s){var a=ratings[s]||[];if(!a.length)return "⭐ جديد";var avg=(a.reduce(function(x,y){return x+y},0)/a.length).toFixed(1);return "⭐ "+avg+" ("+a.length+")"}
+function isMyMed(m){return me&&me.name===m.sellerName}
+function isExpired(m){if(!m.expire)return false;var t=new Date();t.setHours(0,0,0,0);return new Date(m.expire)<t}
+function daysToExpire(m){if(!m.expire)return 9999;var t=new Date();t.setHours(0,0,0,0);return Math.ceil((new Date(m.expire)-t)/(1000*60*60*24))}
+function expireLabel(m){if(!m.expire)return "";var d=daysToExpire(m);if(d<0)return '<div style="color:#d90429;font-size:11px;font-weight:900">❌ منتهي - Exp: '+m.expire+'</div>';if(d<=90)return '<div style="color:#d90429;font-size:11px;font-weight:900">⚠️ قرب ينتهي - Exp: '+m.expire+' ('+d+' يوم)</div>';if(d<=365)return '<div style="color:#b45309;font-size:11px;font-weight:800">📅 Exp: '+m.expire+' ('+d+' يوم)</div>';return '<div style="color:#00a878;font-size:11px;font-weight:800">📅 Exp: '+m.expire+'</div>'}
+function canBuy(b,m){if(!b)return true;if(b.name===m.sellerName)return false;if(isExpired(m))return false;if(b.role==="pharmacy")return true;if(b.role==="company")return m.sellerType==="company";if(b.role==="store")return m.sellerType==="store";return false}
+function renderMeds(){var q=$("search").value.trim().toLowerCase();var f=allMeds.filter(function(m){return (filter==="all"||m.sellerType===filter)&&(!selectedType||m.type===selectedType)&&matchMed(m,q)});$("medCount").textContent=f.length;if(!f.length){$("medsGrid").innerHTML='<div class="empty" style="grid-column:1/-1">لا توجد أدوية مطابقة 🔍</div>';return}$("medsGrid").innerHTML=f.map(function(m){var ok=canBuy(me,m),disc=m.discount||15,oldP=Math.round(m.price/(1-disc/100));var isFav=favs.indexOf(m.id)!==-1,out=(m.stock||0)<=0,my=isMyMed(m),exp=isExpired(m);return '<div class="dealCard"><button type="button" class="favBtn" onclick="event.stopPropagation();toggleFav(\''+esc(m.id)+'\')">'+(isFav?'❤️':'🤍')+'</button><img src="'+esc(m.img)+'" style="'+(out||exp?'opacity:.5':'')+'" onclick="openProductById(\''+esc(m.id)+'\')"><div><span class="dealBadge">'+disc+'% OFF</span> <span class="dealText">عرض محدود</span></div><b style="display:block;margin:6px 0 2px;font-size:14px" onclick="openProductById(\''+esc(m.id)+'\')">'+esc(m.nameAr)+'</b><div style="font-size:11px;color:var(--primary);direction:ltr;text-align:right;font-weight:700">'+esc(m.nameEn)+'</div><div class="dealSeller" onclick="openCompany(\''+esc(m.sellerName)+'\')">'+esc(m.sellerName)+' • '+getRating(m.sellerName)+'</div><div style="font-size:11px;color:'+(out?'var(--red)':'var(--success)')+';font-weight:800">'+(out?'❌ نفدت الكمية':'المتاح: '+m.stock+' عبوة')+'</div>'+expireLabel(m)+'<div style="margin:4px 0 8px"><span class="dealPrice">'+m.price+' ج.م</span> <span class="dealOld">'+oldP+' ج.م</span></div>'+(my?'<div style="color:var(--red);font-size:11px;font-weight:800">📌 منتجك</div><button type="button" class="editBtn" onclick="editMedFromProfile(\''+esc(m.id)+'\')">✏️ تعديل</button><button type="button" class="delBtn" onclick="deleteMed(\''+esc(m.id)+'\')">🗑️ حذف</button>':exp?'<button type="button" class="dealBtn" disabled>❌ منتهي الصلاحية</button>':out?'<button type="button" class="dealBtn" disabled>غير متاح</button>':ok?'<button type="button" class="dealBtn" onclick="addToCartById(\''+esc(m.id)+'\')">🛒 أضف للسلة</button><button type="button" class="dealBtn2" onclick="addToCartById(\''+esc(m.id)+'\');openPage(\'cartPage\')">اشتري الآن</button>':'<div style="color:#64748b;font-size:11px">متاح للفئة المماثلة</div>')+'</div>'}).join("")}
+function renderTrusted(){var map={};allMeds.forEach(function(m){if(!map[m.sellerName])map[m.sellerName]={name:m.sellerName,count:0,maxDisc:0,img:m.img};map[m.sellerName].count++;map[m.sellerName].maxDisc=Math.max(map[m.sellerName].maxDisc,m.discount||0)});var list=Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){return b.count-a.count}).slice(0,3);$("trustedBox").innerHTML=list.map(function(s,i){return '<div class="trustedCard" onclick="openCompany(\''+esc(s.name)+'\')"><img src="'+esc(s.img)+'"><div style="flex:1"><b>🏆 #'+(i+1)+' '+esc(s.name)+'</b><br><span style="color:#64748b;font-size:12px">'+s.count+' صنف • خصم حتى '+s.maxDisc+'% • '+getRating(s.name)+'</span></div><span style="font-size:20px;color:#94a3b8">‹</span></div>'}).join("")}
+function renderBigDiscount(){var big=allMeds.filter(function(m){return (m.discount||0)>=25&&!isExpired(m)}).sort(function(a,b){return (b.discount||0)-(a.discount||0)}).slice(0,5);if(!big.length){$("bigDiscountSection").style.display="none";return}$("bigDiscountSection").style.display="block";$("bigDiscountBadge").textContent="حتى "+big[0].discount+"% OFF";$("bigDiscountList").innerHTML=big.map(function(m){return '<div style="background:#fff;color:var(--dark);border-radius:14px;padding:10px;min-width:155px;flex-shrink:0;cursor:pointer" onclick="openProductById(\''+esc(m.id)+'\')"><img src="'+esc(m.img)+'" style="width:100%;height:80px;object-fit:cover;border-radius:10px"><b style="display:block;margin:6px 0 2px;font-size:12px">'+esc(m.nameAr)+'</b><div style="font-size:11px;color:#64748b">'+esc(m.sellerName)+'</div><div style="margin-top:4px"><b>'+m.price+' ج.م</b> <span style="color:var(--red);font-weight:900;font-size:11px">-'+m.discount+'%</span><div style="font-size:11px">📅 '+m.expire+'</div></div></div>'}).join("")}
+function openProductById(id){var m=allMeds.find(function(x){return String(x.id)===String(id)});if(m)openProduct(m)}
+function openProduct(m){currentProd=m;prodQty=1;$("prodName").textContent=displayName(m);$("prodImg").src=m.img;var disc=m.discount||15,oldP=Math.round(m.price/(1-disc/100));$("prodInfo").innerHTML='<span class="dealBadge">'+disc+'% OFF</span><br><b>الاسم العربي:</b> '+esc(m.nameAr)+'<br><b>English:</b> <span dir="ltr">'+esc(m.nameEn)+'</span><br><b>التصنيف:</b> '+esc(m.type)+'<br><b>المورّد:</b> '+esc(m.sellerName)+' ('+getRating(m.sellerName)+')<br><b>السعر:</b> <b>'+m.price+' ج.م</b> <s style="color:#94a3b8">'+oldP+' ج.م</s> • <b>المتاح:</b> '+m.stock+'<br><b>تاريخ الانتهاء:</b> '+(m.expire||"غير محدد")+'<br>'+expireLabel(m);var my=isMyMed(m);$("prodAdd").disabled=my||isExpired(m);$("prodBuy").disabled=my||isExpired(m);$("prodAdd").textContent=my?"❌ منتجك الخاص":isExpired(m)?"❌ منتهي":"🛒 أضف للسلة";updateProdTotal();$("productModal").style.display="flex"}
+function closeProduct(){$("productModal").style.display="none"}
+function updateProdTotal(){if(!currentProd)return;var qi=$("qtyInput");if(qi)qi.value=prodQty;$("prodTotal").textContent="الإجمالي: "+(currentProd.price*prodQty)+" ج.م ("+prodQty+" عبوة)"}
+function qtyPlus(){if(currentProd&&prodQty<currentProd.stock){prodQty++;updateProdTotal()}else showToast("وصلت للحد الأقصى","error")}
+function qtyMinus(){if(prodQty>1){prodQty--;updateProdTotal()}}
+function qtySet(v){var n=parseInt(v);if(isNaN(n)||n<1)n=1;if(currentProd&&n>currentProd.stock){n=currentProd.stock;showToast("المتاح بس "+currentProd.stock,"error")}prodQty=n;updateProdTotal()}
+function prodAdd(){if(currentProd&&addToCart(currentProd,prodQty)){showToast("تمت الإضافة للسلة ✅","success");closeProduct()}}
+function prodBuy(){if(currentProd&&addToCart(currentProd,prodQty)){closeProduct();openPage("cartPage")}}
+function openCompany(seller){$("companyTitle").textContent="🏢 "+seller;var meds=allMeds.filter(function(m){return m.sellerName===seller});$("companyInfo").innerHTML='<b>'+esc(seller)+'</b><br>'+getRating(seller)+' • عدد الأصناف: '+meds.length;$("companyMeds").innerHTML=meds.map(function(m){var my=isMyMed(m);return '<div class="dealCard"><img src="'+esc(m.img)+'" onclick="closePage(\'companyPage\');openProductById(\''+esc(m.id)+'\')"><b>'+esc(m.nameAr)+'</b><div style="font-size:12px;color:#64748b">'+esc(m.nameEn)+'</div><div class="dealPrice">'+m.price+' ج.م - المتاح: '+m.stock+'</div>'+expireLabel(m)+(my?'<button type="button" class="editBtn" onclick="editMedFromProfile(\''+esc(m.id)+'\')">✏️ تعديل</button><button type="button" class="delBtn" onclick="deleteMed(\''+esc(m.id)+'\')">🗑️ حذف</button>':'')+'</div>'}).join("")||"<div class='empty'>لا توجد أصناف</div>";openPage("companyPage")}
+function renderExpiryMarquee(){var bar=$("expiryMarquee");var track=$("marqueeTrack");if(!bar||!track)return;if(!$("mainApp")||$("mainApp").style.display==="none"){bar.style.display="none";return}var list=allMeds.filter(function(m){var d=daysToExpire(m);return d>=0&&d<=365});list.sort(function(a,b){return daysToExpire(a)-daysToExpire(b)});if(!list.length){bar.style.display="none";return}bar.style.display="flex";var html=list.map(function(m){var d=daysToExpire(m);var warn=d<=90?"🔴":d<=180?"🟠":"🟡";return '<span onclick="openProductById(\''+esc(m.id)+'\')">'+warn+' '+esc(m.nameAr)+' — <b>Exp: '+esc(m.expire)+'</b> — فاضل '+d+' يوم — '+m.price+' ج.م — '+esc(m.sellerName)+' &nbsp;•&nbsp; </span>'}).join("");track.innerHTML=html+html}
+function renderMyMeds(){if(!me||!$("myMedsBox"))return;var mine=allMeds.filter(function(m){return m.sellerName===me.name});if(!mine.length){$("myMedsBox").innerHTML="<div style='color:#64748b;font-size:13px'>لسه مضفتش ادوية 👆</div>";return}$("myMedsBox").innerHTML=mine.map(function(m){return '<div style="display:flex;gap:10px;align-items:center;background:#f8fafc;border:1px solid #e5e9f2;padding:10px;border-radius:12px;margin:6px 0"><img src="'+esc(m.img)+'" style="width:48px;height:48px;border-radius:10px;object-fit:cover"><div style="flex:1"><b>'+esc(m.nameAr)+'</b><br><span style="font-size:12px;color:#64748b">'+esc(m.nameEn)+' - '+m.price+' ج.م - المتاح: '+m.stock+' - خصم '+m.discount+'% - 📅 '+m.expire+'</span></div><button type="button" onclick="editMedFromProfile(\''+esc(m.id)+'\')" style="border:0;background:#1a5cff;color:#fff;padding:8px 12px;border-radius:10px;font-weight:800">✏️ تعديل</button><button type="button" onclick="deleteMed(\''+esc(m.id)+'\')" style="border:0;background:#d90429;color:#fff;padding:8px 12px;border-radius:10px;font-weight:800">🗑️</button></div>'}).join("")}
+function renderMyMedsProfile(){if(!me||!$("myMedsProfileBox"))return;var card=$("myMedsProfileCard");if(me.role==="pharmacy"){card.style.display="none";return}card.style.display="block";var mine=allMeds.filter(function(m){return m.sellerName===me.name});$("myMedsCount").textContent=mine.length;if(!mine.length){$("myMedsProfileBox").innerHTML="<div style='text-align:center;color:#64748b;font-size:13px;padding:12px'>لسه مضفتش أي دوا<br><button type='button' class='btnOrange' onclick='openAddMedFromProfile()' style='margin-top:8px'>➕ ضيف أول دوا</button></div>";return}$("myMedsProfileBox").innerHTML=mine.map(function(m){return '<div style="display:flex;gap:10px;align-items:center;background:#f8fafc;border:1px solid #e5e9f2;padding:10px;border-radius:14px;margin:8px 0"><img src="'+esc(m.img)+'" style="width:52px;height:52px;border-radius:12px;object-fit:cover"><div style="flex:1"><b>'+esc(m.nameAr)+'</b><br><span style="font-size:11px;color:#64748b">'+esc(m.nameEn)+'</span><br><span style="font-size:12px;font-weight:800">'+m.price+' ج.م • المتاح: '+m.stock+' • خصم '+m.discount+'% • 📅 '+(m.expire||"-")+'</span><br>'+expireLabel(m)+'</div><div style="display:flex;flex-direction:column;gap:6px"><button type="button" class="smallEdit" onclick="editMedFromProfile(\''+esc(m.id)+'\')">✏️ تعديل</button><button type="button" class="smallDel" onclick="deleteMed(\''+esc(m.id)+'\')">🗑️ حذف</button></div></div>'}).join("")}
+function editMedFromProfile(id){var m=allMeds.find(function(x){return String(x.id)===String(id)});if(!m){showToast("الدوا مش موجود","error");return}if(!isMyMed(m)){showToast("مينفعش تعدل دوا مش بتاعك","error");return}editingId=id;closePage("youPage");closePage("companyPage");closeProduct();closeNotif();openPage("menuPage");var sec=$("addMedSection");if(sec)sec.style.display="block";$("medNameAr").value=m.nameAr;$("medNameEn").value=m.nameEn;$("medType").value=m.type;$("medPrice").value=m.price;$("medStock").value=m.stock;$("medDiscount").value=m.discount;$("medExpire").value=m.expire||"";$("addMedTitle").textContent="✏️ تعديل دواء - من حسابي";$("editBanner").style.display="block";$("editBannerName").textContent=m.nameAr;$("addMedBtn").textContent="حفظ التعديل ✅";setTimeout(function(){var p=$("menuPage");if(p)p.scrollTo({top:0,behavior:"smooth"});if($("medNameAr"))$("medNameAr").focus();showToast("عدل اللي انت عايزه ودوس حفظ التعديل ✅","info")},250)}
+function editMed(id){return editMedFromProfile(id)}
+function openAddMedFromProfile(){editingId=null;closePage("youPage");closePage("companyPage");closeProduct();openPage("menuPage");var sec=$("addMedSection");if(sec)sec.style.display="block";$("medNameAr").value="";$("medNameEn").value="";$("medPrice").value="";$("medStock").value="";$("medDiscount").value="";$("medExpire").value="";$("addMedTitle").textContent="➕ إضافة دواء جديد للسوق";$("editBanner").style.display="none";$("addMedBtn").textContent="نشر الدواء في السوق ✅";setTimeout(function(){var p=$("menuPage");if(p)p.scrollTo({top:0,behavior:"smooth"});if($("medNameAr"))$("medNameAr").focus()},250)}
+function cancelEdit(){editingId=null;$("medNameAr").value="";$("medNameEn").value="";$("medPrice").value="";$("medStock").value="";$("medDiscount").value="";$("medExpire").value="";$("addMedTitle").textContent="➕ إضافة دواء جديد للسوق";$("editBanner").style.display="none";$("addMedBtn").textContent="نشر الدواء في السوق ✅"}
+async function deleteMed(id){var m=allMeds.find(function(x){return String(x.id)===String(id)});if(!m)return;if(!isMyMed(m)){showToast("مينفعش تحذف دوا مش بتاعك","error");return}if(!confirm("متأكد تحذف "+m.nameAr+" ؟"))return;await supabaseClient.from('meds').delete().eq('id',id);allMeds=allMeds.filter(function(x){return String(x.id)!==String(id)});if(editingId===id)cancelEdit();refreshAll();showToast("اتحذف ✅","success")}
+async function addMed(){var ar=$("medNameAr").value.trim(),en=$("medNameEn").value.trim();var type=$("medType").value,price=Number($("medPrice").value),stock=Number($("medStock").value),disc=Number($("medDiscount").value)||10,expire=$("medExpire").value;if(!ar){showToast("⚠️ اكتب اسم الدواء بالعربي","error");$("medNameAr").focus();return}if(!price){showToast("⚠️ اكتب السعر","error");$("medPrice").focus();return}if(!stock){showToast("⚠️ اكتب الكمية","error");$("medStock").focus();return}if(!expire){showToast("⚠️ لازم تضيف تاريخ الانتهاء - Expire","error");$("medExpire").focus();return}var today=new Date();today.setHours(0,0,0,0);if(new Date(expire)<today){showToast("❌ تاريخ الانتهاء عدى - الدوا منتهي","error");return}var imgUrl="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400";var file=$("medImgFile").files[0];if(file){var fName=Date.now()+"_"+file.name;var up=await supabaseClient.storage.from('meds-images').upload(fName,file);if(!up.error){var pub=supabaseClient.storage.from('meds-images').getPublicUrl(fName);imgUrl=pub.data.publicUrl;}}if(editingId){var old=allMeds.find(function(x){return String(x.id)===String(editingId)});if(old){await supabaseClient.from('meds').update({name_ar:ar,name_en:en||ar,type:type,price:price,stock:stock,discount:disc,expire:expire,img:file?imgUrl:old.img}).eq('id',editingId);old.nameAr=ar;old.nameEn=en||ar;old.type=type;old.price=price;old.stock=stock;old.discount=disc;old.expire=expire;if(file)old.img=imgUrl;editingId=null;$("medNameAr").value="";$("medNameEn").value="";$("medPrice").value="";$("medStock").value="";$("medDiscount").value="";$("medExpire").value="";$("addMedTitle").textContent="➕ إضافة دواء جديد للسوق";$("editBanner").style.display="none";$("addMedBtn").textContent="نشر الدواء في السوق ✅";refreshAll();showToast("اتعدل ✅","success");closePage("menuPage");openPage("youPage");return}}var ins=await supabaseClient.from('meds').insert({seller_id:me.db_id||null,seller_name:me.name,seller_type:me.role,name_ar:ar,name_en:en||ar,type:type,price:price,stock:stock,discount:disc,expire:expire,img:imgUrl}).select().single();allMeds.unshift({id:ins.data?ins.data.id:"m"+Date.now(),nameAr:ar,nameEn:en||ar,type:type,price:price,stock:stock,discount:disc,expire:expire,sellerName:me.name,sellerType:me.role,img:imgUrl});$("medNameAr").value="";$("medNameEn").value="";$("medPrice").value="";$("medStock").value="";$("medDiscount").value="";$("medExpire").value="";refreshAll();showToast("تم نشر الدواء ✅ - Exp: "+expire,"success");closePage("menuPage");openPage("youPage")}
+function toggleFav(id){var idx=favs.indexOf(String(id));if(idx!==-1){favs.splice(idx,1);showToast("تمت الإزالة من المفضلة","info")}else{favs.push(String(id));showToast("تم الحفظ في المفضلة ❤️","success")}safeSet("dawa_favs",favs);renderMeds();renderFavs()}
+function renderFavs(){$("favCountTop").textContent=favs.length;var list=allMeds.filter(function(m){return favs.indexOf(String(m.id))!==-1});$("favBox").innerHTML=list.length?list.map(function(m){return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9"><div><b>'+esc(m.nameAr)+'</b><br><span style="font-size:12px;color:#64748b">'+m.price+' ج.م - 📅 '+m.expire+'</span></div><button type="button" class="btnDark" style="width:auto;padding:6px 12px;font-size:12px" onclick="openFavMed(\''+esc(m.id)+'\')">عرض</button></div>'}).join(""):"<span style='color:#64748b;font-size:13px'>قائمة المفضلة فارغة</span>"}
+function openFavMed(id){closePage("youPage");setTimeout(function(){openProductById(id)},100)}
+function showFavs(){openPage("youPage")}
+function addToCartById(id){var m=allMeds.find(function(x){return String(x.id)===String(id)});if(m&&addToCart(m,1))showToast("أُضيف إلى السلة ✅","success")}
+function addToCart(m,qty){if(isMyMed(m)){showToast("لا يمكنك الشراء من حسابك","error");return false}if(isExpired(m)){showToast("❌ الدوا منتهي الصلاحية","error");return false}if(m.stock<qty){showToast("الكمية غير متوفرة","error");return false}cart[m.sellerName]=cart[m.sellerName]||[];var f=cart[m.sellerName].find(function(x){return String(x.id)===String(m.id)});if(f)f.qty+=qty;else{var c=Object.assign({},m);c.qty=qty;cart[m.sellerName].push(c)}renderCart();return true}
+function renderCart(){var c=0,total=0;for(var k in cart)cart[k].forEach(function(it){c+=it.qty;total+=it.price*it.qty});$("cartCount").textContent=c;$("checkoutBtn").style.display=c>0?"block":"none";if(c===0){$("cartPageBox").innerHTML='<div class="sectionCard empty"><div style="font-size:40px">🛒</div><h3>سلتك فارغة</h3></div>';return}var h="";for(var seller in cart){h+='<div class="sectionCard"><b style="color:var(--primary)">🏢 المورّد: '+esc(seller)+'</b>'+cart[seller].map(function(m,idx){return '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;flex-wrap:wrap"><div style="flex:1;min-width:160px"><b>'+esc(m.nameAr)+'</b><br><span style="font-size:12px;color:#64748b">'+m.price+' ج.م × '+m.qty+' = '+(m.price*m.qty)+' ج.م - 📅 '+m.expire+'</span></div><div style="display:flex;gap:6px;align-items:center;margin-top:6px"><span style="font-size:12px;font-weight:800">الكمية:</span><input type="number" min="1" value="'+m.qty+'" onchange="cartSetQty(\''+esc(seller)+'\','+idx+',this.value)" style="width:80px !important;margin:0 !important;padding:8px !important;text-align:center;font-weight:900"><button type="button" onclick="cartRemove(\''+esc(seller)+'\','+idx+')" style="border:0;background:#fee2e2;color:#d90429;padding:8px 10px;border-radius:10px;font-weight:800">🗑️</button></div></div>'}).join("")+'</div>'}; $("cartPageBox").innerHTML=h+'<div class="sectionCard" style="display:flex;justify-content:space-between"><b>الإجمالي ('+c+' عبوة):</b><b style="color:var(--success);font-size:18px">'+total+' ج.م</b></div><div style="padding:0 14px;font-size:12px;color:#64748b">اكتب الكمية اللي انت عايزها على طول في الخانة - مثال 50 او 100 - وهتتحدث لوحدها</div>'}
+function cartSetQty(seller,idx,val){var n=parseInt(val);if(isNaN(n)||n<1)n=1;var item=cart[seller]&&cart[seller][idx];if(!item)return;var real=allMeds.find(function(m){return String(m.id)===String(item.id)});var max=real?real.stock:999;if(n>max){n=max;showToast("المتاح بس "+max,"error")}item.qty=n;renderCart();showToast("الكمية بقت "+n+" ✅","success")}
+function cartRemove(seller,idx){cart[seller].splice(idx,1);if(!cart[seller].length)delete cart[seller];renderCart()}
+async function sendNotif(toName,toId,text,orderCode){var nid="n"+Date.now();notifs.unshift({id:nid,to:toName,text:text,orderId:orderCode,date:new Date().toLocaleString("ar-EG"),read:false});if(toId){ await supabaseClient.from('notifications').insert({to_id:toId,to_name:toName,text:text,order_code:orderCode}); }renderNotifBadge();return nid}
+function renderNotifBadge(){if(!me)return;var my=notifs.filter(function(n){return n.to===me.name&&!n.read});var badge=$("notifCount");if(my.length){badge.style.display="block";badge.textContent=my.length}else badge.style.display="none";var box=$("profileNotifBox");if(box){var allMy=notifs.filter(function(n){return n.to===me.name}).slice(0,3);box.innerHTML=allMy.length?allMy.map(function(n){return '<div style="padding:8px;border-bottom:1px solid #f1f5f9;font-size:13px;'+(n.read?'opacity:.6':'font-weight:800')+'">🔔 '+esc(n.text)+'<br><span style="font-size:11px;color:#64748b">'+n.date+' '+(n.read?'<span class="notifReadBadge">مقروء ✓</span>':'<span class="notifNewBadge">جديد 🔴</span>')+'</span></div>'}).join(""):"<span style='color:#64748b;font-size:13px'>مفيش اشعارات</span>"}}
+function filterNotif(type,btn){notifFilter=type;document.querySelectorAll(".notifFilterBtn").forEach(function(b){b.style.background="#f1f5f9";b.style.color="#64748b"});if(btn){btn.style.background="var(--dark)";btn.style.color="#fff"}renderNotifList()}
+function renderNotifList(){if(!me)return;var my=notifs.filter(function(n){return n.to===me.name});if(notifFilter==="unread")my=my.filter(function(n){return !n.read});if(notifFilter==="read")my=my.filter(function(n){return n.read});$("notifList").innerHTML=my.length?my.map(function(n){var cls=n.read?"notifRead":"notifUnread";var badge=n.read?'<span class="notifReadBadge">مقروء ✓</span>':'<span class="notifNewBadge">جديد 🔴 غير مقروء</span>';return '<div class="'+cls+'" style="padding:12px;border:1px solid #e5e9f2;border-radius:12px;margin:8px 0"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔔 '+esc(n.text)+'</b>'+badge+'</div><span style="font-size:12px;color:#64748b">'+n.date+' - كود: '+(n.orderId||"")+'</span><br><button type="button" class="btnDark" data-order="'+esc(n.orderId||"")+'" data-notif="'+esc(n.id)+'" onclick="handleNotifClick(this)" style="padding:8px;margin-top:6px;font-size:12px">عرض الطلب 📦</button></div>'}).join(""):"<div class='empty'>مفيش اشعارات في الفلتر ده</div>"}
+function openNotif(){if(!me)return;notifFilter="all";document.querySelectorAll(".notifFilterBtn").forEach(function(b){b.style.background="#f1f5f9";b.style.color="#64748b"});renderNotifList();$("notifModal").style.display="flex"}
+function handleNotifClick(btn){var orderId=btn.getAttribute("data-order");var notifId=btn.getAttribute("data-notif");openNotifOrder(orderId,notifId)}
+async function openNotifOrder(orderId,notifId){var n=notifs.find(function(x){return String(x.id)===String(notifId)});if(n)n.read=true;await supabaseClient.from('notifications').update({is_read:true}).eq('id',notifId);renderNotifBadge();closeNotif();var page=$("menuPage");if(!page){showToast("صفحة القائمة مش موجودة","error");return}page.style.display="block";try{renderOrders()}catch(e){}try{renderTransfers()}catch(e){}setTimeout(function(){page.scrollTo({top:0,behavior:"smooth"});var old=$("notifGoTo");if(old)old.remove();var banner=document.createElement("div");banner.id="notifGoTo";banner.style.cssText="background:#fff8eb;border:2px dashed #ff8c00;padding:12px;border-radius:12px;margin-bottom:10px;font-weight:900;color:#b45309";banner.textContent="📦 ده الطلب اللي دوست عليه من الاشعارات - كود: "+orderId;var ob=$("ordersBox");if(ob)ob.prepend(banner);if(orderId){var allBoxes=document.querySelectorAll("#ordersBox > div");for(var i=0;i<allBoxes.length;i++){if(allBoxes[i].textContent.indexOf(orderId)!==-1){allBoxes[i].style.border="2px solid #ff8c00";allBoxes[i].style.background="#fff8eb";break}} }},300)}
+function closeNotif(){$("notifModal").style.display="none"}
+async function markAllRead(){notifs.forEach(function(n){if(n.to===me.name)n.read=true});await supabaseClient.from('notifications').update({is_read:true}).eq('to_name',me.name);renderNotifBadge();renderNotifList();showToast("تم تحديد الكل كمقروء ✓","success")}
+async function checkout(){var sellers=Object.keys(cart);if(!sellers.length)return;for(var si=0;si<sellers.length;si++){var seller=sellers[si];var items=cart[seller];var sum=items.reduce(function(a,it){return a+it.price*it.qty},0);var code="DAWA-"+Math.floor(1000+Math.random()*9000);var sellerRow=allMeds.find(function(m){return m.sellerName===seller});var sellerId=sellerRow?sellerRow.seller_id:null;var ord=await supabaseClient.from('orders').insert({code:code,buyer_id:me.db_id||null,buyer_name:me.name,seller_id:sellerId,seller_name:seller,total:sum,status:"بانتظار قبول الشركة"}).select().single();for(var ii=0;ii<items.length;ii++){var it=items[ii];await supabaseClient.from('order_items').insert({order_id:ord.data?ord.data.id:null,med_id:it.id,name_ar:it.nameAr,qty:it.qty,price:it.price,expire:it.expire});var real=allMeds.find(function(m){return String(m.id)===String(it.id)});if(real){real.stock=Math.max(0,real.stock-it.qty);await supabaseClient.from('meds').update({stock:real.stock}).eq('id',it.id);}}await supabaseClient.from('payments').insert([{order_id:ord.data?ord.data.id:null,order_code:code,user_id:me.db_id||null,user_name:me.name,type:'out',amount:sum,status:'متحجز'},{order_id:ord.data?ord.data.id:null,order_code:code,user_id:sellerId,user_name:seller,type:'in',amount:sum,status:'متحجز'}]);orders.unshift({id:code,db_id:ord.data?ord.data.id:null,buyer:me.name,seller:seller,items:items,total:sum,status:"بانتظار قبول الشركة",date:new Date().toLocaleDateString("ar-EG")});await sendNotif(seller,sellerId,"📦 طلب جديد من "+me.name+" - كود "+code+" - بقيمة "+sum+" ج.م",code);await sendNotif(me.name,me.db_id,"✅ تم إرسال طلبك "+code+" للشركة "+seller+" - بانتظار القبول",code);}cart={};refreshAll();closePage("cartPage");openPage("menuPage");showToast("تم إرسال طلباتك! الشركة هيجيلها اشعار 📦","success")}
+function getTrackStep(s){if(s.indexOf("تم التسليم")!==-1)return 4;if(s.indexOf("في الطريق")!==-1)return 3;if(s.indexOf("تم الشحن")!==-1)return 2;if(s.indexOf("تم قبول")!==-1)return 1;return 0}
+function renderOrders(){if(!me)return;var myOrders=orders.filter(function(o){return o.buyer===me.name||o.seller===me.name});if(!myOrders.length){$("ordersBox").innerHTML="<span style='color:#64748b;font-size:13px'>لا توجد طلبات حتى الآن</span>";return}$("ordersBox").innerHTML=myOrders.map(function(o){var step=getTrackStep(o.status);var isSeller=me.name===o.seller;var isBuyer=me.name===o.buyer;var btns="";if(isSeller){if(o.status.indexOf("بانتظار")!==-1)btns='<div style="display:flex;gap:6px"><button type="button" class="btnDark" style="padding:8px;font-size:12px;background:#00a878" onclick="sellerAction(\''+o.id+'\',\'accept\')">✅ قبول الطلب</button><button type="button" class="btnDark" style="padding:8px;font-size:12px;background:#d90429" onclick="sellerAction(\''+o.id+'\',\'reject\')">❌ رفض</button></div>';else if(o.status.indexOf("تم قبول")!==-1)btns='<button type="button" class="btnDark" style="padding:8px;font-size:12px" onclick="sellerAction(\''+o.id+'\',\'ship\')">📦 تم الشحن</button>';else if(o.status.indexOf("تم الشحن")!==-1)btns='<button type="button" class="btnDark" style="padding:8px;font-size:12px" onclick="sellerAction(\''+o.id+'\',\'onway\')">🚚 في الطريق</button>';else if(o.status.indexOf("في الطريق")!==-1)btns='<div style="color:#64748b;font-size:12px">بانتظار تأكيد استلام الصيدلية...</div>';}else if(isBuyer){if(o.status.indexOf("في الطريق")!==-1)btns='<button type="button" class="btnOrange" style="padding:8px;font-size:12px" onclick="buyerConfirm(\''+o.id+'\')">✅ تأكيد الاستلام</button>';else if(o.status.indexOf("بانتظار")!==-1)btns='<div style="color:#64748b;font-size:12px">بانتظار قبول الشركة...</div>';else btns='<div style="color:#64748b;font-size:12px">تابع حالة الطلب - الشركة هي اللي بتحركه</div>';}return '<div style="border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px"><div style="display:flex;justify-content:space-between"><b>كود: '+o.id+'</b><span style="color:var(--primary);font-weight:800">'+o.total+' ج.م</span></div><div style="font-size:12px;color:#64748b">من: '+esc(o.seller)+' • إلى: '+esc(o.buyer)+' • '+o.date+' • الحالة: <b>'+o.status+'</b></div><div style="font-size:12px;color:#64748b">الأصناف: '+o.items.map(function(it){return it.nameAr+" × "+it.qty+" (Exp: "+(it.expire||"-")+")"}).join("، ")+'</div><div class="trackBar"><div class="trackStep '+(step>=1?'done':'')+'"><div class="trackDot">1</div>مقبول</div><div class="trackStep '+(step>=2?'done':'')+'"><div class="trackDot">2</div>مشحون</div><div class="trackStep '+(step>=3?'done':'')+'"><div class="trackDot">3</div>بالطريق</div><div class="trackStep '+(step>=4?'done':'')+'"><div class="trackDot">✓</div>تم التسليم</div></div>'+btns+(step>=4?'<div style="display:flex;gap:4px;margin-top:6px"><span style="font-size:12px">قيّم المورّد:</span>'+[1,2,3,4,5].map(function(st){return '<button type="button" class="starBtn" onclick="rateSeller(\''+esc(o.seller)+'\','+st+')">⭐'+st+'</button>'}).join("")+'</div>':'')+'</div>'}).join("")}
+function renderTransfers(){if(!me||!$("transfersBox"))return;var myOrders=orders.filter(function(o){return o.buyer===me.name||o.seller===me.name});var sumEl=$("paySummary");if(!myOrders.length){if(sumEl)sumEl.innerHTML="";$("transfersBox").innerHTML="<span style='color:#64748b;font-size:13px'>لا توجد عمليات مالية</span>";return}var incoming=0,outgoing=0,pending=0,completed=0;myOrders.forEach(function(o){var isSeller=o.seller===me.name;var isDone=o.status.indexOf("تم التسليم")!==-1;var isRejected=o.status.indexOf("رفض")!==-1;if(isSeller&&!isRejected){if(isDone)completed+=o.total;else pending+=o.total;incoming+=o.total}if(!isSeller&&!isRejected){outgoing+=o.total}});var net=incoming-outgoing;if(sumEl){sumEl.innerHTML='<div style="display:flex;gap:8px;margin-bottom:12px"><div class="payCard" style="background:#ecfdf5"><div style="font-size:12px;color:#64748b">💚 فلوس دخلت (مبيعات)</div><b style="font-size:18px;color:#00a878">'+incoming+' ج.م</b></div><div class="payCard" style="background:#fef2f2"><div style="font-size:12px;color:#64748b">❤️ فلوس خرجت (مشتريات)</div><b style="font-size:18px;color:#d90429">'+outgoing+' ج.م</b></div><div class="payCard" style="background:#eef2ff"><div style="font-size:12px;color:#64748b">📊 صافي حسابك</div><b style="font-size:18px;color:var(--primary)">'+net+' ج.م</b></div></div><div style="display:flex;gap:8px;margin-bottom:10px;font-size:12px;font-weight:800"><span style="background:#fff8eb;padding:6px 10px;border-radius:99px;color:#b45309">⏳ متحجز: '+pending+' ج.م</span><span style="background:#ecfdf5;padding:6px 10px;border-radius:99px;color:#00a878">✅ اتفك: '+completed+' ج.م</span></div>'};var inList=myOrders.filter(function(o){return o.seller===me.name});var outList=myOrders.filter(function(o){return o.buyer===me.name});var html="";if(inList.length){html+='<div style="font-weight:900;margin:8px 0 4px;color:#00a878">💚 فلوس دخلت - مبيعاتك</div>'+inList.map(function(o){var st=o.status.indexOf("تم التسليم")!==-1?"✅ اتفكت":o.status.indexOf("رفض")!==-1?"❌ مرفوض":"⏳ متحجزة - "+o.status;return '<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9"><div><b>'+o.id+'</b><br><span style="font-size:12px;color:#64748b">من: '+esc(o.buyer)+' - '+o.date+'</span></div><div style="text-align:left"><b style="color:#00a878">+'+o.total+' ج.م</b><br><span style="font-size:11px">'+st+'</span></div></div>'}).join("")}if(outList.length){html+='<div style="font-weight:900;margin:12px 0 4px;color:#d90429">❤️ فلوس خرجت - مشترياتك</div>'+outList.map(function(o){var st=o.status.indexOf("تم التسليم")!==-1?"✅ اتسلم":o.status.indexOf("رفض")!==-1?"❌ مرفوض":"⏳ بانتظار - "+o.status;return '<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9"><div><b>'+o.id+'</b><br><span style="font-size:12px;color:#64748b">إلى: '+esc(o.seller)+' - '+o.date+'</span></div><div style="text-align:left"><b style="color:#d90429">-'+o.total+' ج.م</b><br><span style="font-size:11px">'+st+'</span></div></div>'}).join("")}$("transfersBox").innerHTML=html||"<span style='color:#64748b'>لا توجد عمليات</span>"}
+async function sellerAction(id,act){var o=orders.find(function(x){return x.id===id});if(!o||o.seller!==me.name){showToast("انت مش البائع بتاع الطلب ده","error");return}if(act==="accept"){o.status="تم قبول الطلب ✅";await sendNotif(o.buyer,null,"✅ الشركة "+me.name+" قبلت طلبك "+o.id+" - بيجهزوه دلوقتي",o.id)}else if(act==="reject"){o.status="تم رفض الطلب ❌";await sendNotif(o.buyer,null,"❌ الشركة "+me.name+" رفضت طلبك "+o.id,o.id)}else if(act==="ship"){o.status="تم الشحن 📦";await sendNotif(o.buyer,null,"📦 طلبك "+o.id+" اتشحن من "+me.name,o.id)}else if(act==="onway"){o.status="في الطريق 🚚";await sendNotif(o.buyer,null,"🚚 طلبك "+o.id+" في الطريق من "+me.name+" - جهز نفسك للاستلام",o.id)}await supabaseClient.from('orders').update({status:o.status}).eq('code',id);if(act==="reject"){await supabaseClient.from('payments').update({status:'مرفوض'}).eq('order_code',id);}renderOrders();renderTransfers();showToast("تم تحديث الطلب: "+o.status,"success")}
+async function buyerConfirm(id){var o=orders.find(function(x){return x.id===id});if(!o||o.buyer!==me.name){showToast("انت مش المشتري","error");return}if(o.status.indexOf("في الطريق")===-1){showToast("لسه الطلب مش في الطريق","error");return}o.status="تم التسليم - الفلوس اتفكت ✅";await sendNotif(o.seller,null,"✅ الصيدلية "+me.name+" أكدت استلام الطلب "+o.id+" - الفلوس اتفكت",o.id);await supabaseClient.from('orders').update({status:o.status}).eq('code',id);await supabaseClient.from('payments').update({status:'اتفك'}).eq('order_code',id);renderOrders();renderTransfers();showToast("تم تأكيد الاستلام ✅","success")}
+function rateSeller(seller,star){ratings[seller]=ratings[seller]||[];ratings[seller].push(star);safeSet("dawa_ratings",ratings);showToast("شكرا على تقييمك "+star+" ⭐","success");renderOrders();renderMeds();renderTrusted()}
+function renderProfile(){if(!me)return;$("profileBox").innerHTML="<b>"+esc(me.name)+"</b><br>📧 "+esc(me.email)+"<br>📱 "+esc(me.phone||"")+"<br>🏷️ النوع: "+(me.role==="pharmacy"?"صيدلية":me.role==="company"?"شركة":"مخزن");$("userNameTop").textContent=me.name;$("myLocBox").textContent=me.location?me.location.city+" - "+me.location.gov+" - "+(me.location.area||""):"لسه محددتش موقعك";$("addMedSection").style.display=(me.role==="company"||me.role==="store")?"block":"none";renderFavs();renderMyMedsProfile();renderNotifBadge()}
+async function doDeliver(code){var c=(code||$("manualCode").value.trim()).toUpperCase();if(!c){showToast("اكتب كود الطلب","error");return}var o=orders.find(function(x){return x.id===c});if(!o){showToast("الكود غلط","error");$("qrResult").textContent="❌ الكود غلط: "+c;return}if(o.buyer!==me.name){showToast("انت مش المشتري بتاع الطلب ده","error");return}o.status="تم التسليم - الفلوس اتفكت ✅";await sendNotif(o.seller,null,"✅ تم تأكيد استلام "+c+" بالـ QR",c);await supabaseClient.from('orders').update({status:o.status}).eq('code',c);await supabaseClient.from('payments').update({status:'اتفك'}).eq('order_code',c);renderOrders();renderTransfers();$("qrResult").textContent="✅ تم التسليم: "+c;showToast("تم التسليم ✅","success")}
+function startQR(){$("qrModal").style.display="flex";$("qrStatus").textContent="جارى تشغيل الكاميرا...";if(qrStarted&&qrScanner){try{qrScanner.resume()}catch(e){}return}if(!window.Html5Qrcode){$("qrStatus").textContent="الـ QR محتاج نت - اكتب الكود يدوي";return}qrScanner=new Html5Qrcode("qrReader");qrScanner.start({facingMode:"environment"},{fps:10,qrbox:{width:250,height:250}},function(t){var c=t.trim().toUpperCase();$("manualCode").value=c;stopQR();setTimeout(function(){doDeliver(c)},400)},function(){}).then(function(){qrStarted=true;$("qrStatus").textContent="الكاميرا جاهزة"}).catch(function(){$("qrStatus").textContent="مش قادر افتح الكاميرا - اكتب الكود يدوي"})}
+function stopQR(){if(qrScanner&&qrStarted){try{qrScanner.stop();qrStarted=false}catch(e){}}$("qrModal").style.display="none"}
+function openCam(){$("camFile").click()}
+function closeCam(){$("camModal").style.display="none"}
+function camSearch(){if(!camDetectedText)return;$("search").value=camDetectedText;$("camModal").style.display="none";renderMeds();document.getElementById("medsGrid").scrollIntoView({behavior:"smooth"})}
+if($("search")){$("search").addEventListener("input",function(){renderMeds();renderSuggest()});$("search").addEventListener("focus",renderSuggest)}
+function renderSuggest(){var q=$("search").value.trim().toLowerCase();var box=$("suggestBox");if(!q){box.style.display="none";return}var list=allMeds.filter(function(m){return matchMed(m,q)}).slice(0,6);if(!list.length){box.innerHTML='<div style="padding:16px;text-align:center;color:#778;font-size:13px">مفيش نتيجة لـ '+esc($("search").value)+'</div>';box.style.display="block";return}box.innerHTML=list.map(function(m){return '<div class="suggestItem" onclick="document.getElementById(\'search\').value=\''+esc(m.nameAr)+'\';document.getElementById(\'suggestBox\').style.display=\'none\';openProductById(\''+esc(m.id)+'\')"><img src="'+esc(m.img)+'"><div style="flex:1"><div class="sName">'+esc(m.nameAr)+'</div><div class="sEn">'+esc(m.nameEn)+'</div><div class="sMeta">'+esc(m.sellerName)+' - المتاح: '+m.stock+' - 📅 '+m.expire+'</div></div><div class="sPrice"><span class="sDisc">'+(m.discount||15)+'% OFF</span><br>'+m.price+' ج.م</div></div>'}).join("");box.style.display="block"}
+if($("camFile")){$("camFile").addEventListener("change",function(e){var file=e.target.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(ev){var imgUrl=ev.target.result;$("camPreview").src=imgUrl;$("camPreview").style.display="block";$("camModal").style.display="flex";$("camResult").textContent="جارى قراءة اسم الدوا...";if(window.Tesseract){window.Tesseract.createWorker("ara+eng").then(function(w){return w.recognize(imgUrl).then(function(res){w.terminate();var txt=(res.data.text||"").replace(/\n/g," ").trim();var clean=txt.split(" ").filter(function(w2){return w2.length>=3}).slice(0,3).join(" ");if(!clean){$("camResult").textContent="مش قادر اقرأ - صور اوضح";return}camDetectedText=clean;$("camResult").textContent="لقينا: "+clean;$("camSearchBtn").style.display="block"})}).catch(function(){$("camResult").textContent="مش قادر اقرأ الصورة"})}else{$("camResult").textContent="الكاميرا محتاجة نت"}};reader.readAsDataURL(file);e.target.value=""})}
+document.addEventListener("click",function(e){if(!e.target.closest(".searchWrap")){var sb=$("suggestBox");if(sb)sb.style.display="none"}});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&$("loginModal")&&$("loginModal").style.display!=="none"){if($("loginForm").style.display!=="none")doLogin();else doRegister()}});
+try{if($("tabLogin"))$("tabLogin").addEventListener("click",showLoginTab);if($("tabRegister"))$("tabRegister").addEventListener("click",showRegisterTab);if($("loginSubmitBtn"))$("loginSubmitBtn").addEventListener("click",doLogin);if($("registerSubmitBtn"))$("registerSubmitBtn").addEventListener("click",doRegister)}catch(e){}
+initGovs();
+$("loginModal").style.display="flex";$("mainApp").style.display="none";showLoginTab();
+syncFromSupabase();
 </script>
 </body>
 </html>
